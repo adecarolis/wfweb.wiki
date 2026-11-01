@@ -34,13 +34,19 @@ Problems people have actually hit, with what fixed them. Add yours. For anything
 
 **No modulation when I transmit from the browser mic (LAN-attached IC-7610).** The radio's **DATA OFF MOD** must be the input the connection uses, LAN in that case. wfweb picks it by name on the rigs it knows; check the radio's menu if the mic is silent ([#72](https://github.com/adecarolis/wfweb/issues/72)).
 
-**COMP goes off while I transmit FT8 (or JS8, FreeDV…).** On purpose. wfweb's digital modes transmit in plain USB/LSB, where the radio keeps the speech compressor in the path, so wfweb switches COMP off just before it keys and back on after. It never switches COMP on if it was off, and FUNC › COMP during the over takes over.
+**COMP goes off while I transmit FT8 (or JS8, RTTY, SSTV, FreeDV…).** On purpose. wfweb's digital modes transmit in plain USB/LSB, where the radio keeps the speech compressor in the path, so wfweb switches COMP off just before it keys and back on after. It never switches COMP on if it was off, and FUNC › COMP during the over takes over.
 
 **I hear every CW element twice, or the sidetone is late.** Two sidetones exist: the browser's TONE (CW bar, on by default) and the radio's own, which only reaches you over USB with **ACC/USB AF Beep/Speech… Output** ON. Keep one. TONE through Bluetooth headphones is too late to send a paddle by ear, and turns amber to say so. See [Operating CW](Operating-CW).
 
 ## Modes
 
 **FT8 logs the wrong RST received.** Fixed in 0.9.3 (an `R` prefix was kept in the report) ([#140](https://github.com/adecarolis/wfweb/issues/140)).
+
+**RTTY comes out as garbage.** Press **REV**: the station may be sending with mark and space the other way round. If the strip shows the signal off the marked pair, click it or press **AUTOTUNE**. The bar's mark tone selector must match the radio's RTTY MARK FREQUENCY (2125 Hz by default). See [Operating RTTY](Operating-RTTY).
+
+**The radio goes to LSB when I open the RTTY bar.** On purpose: the radio's RTTY mode keys FSK from its key jack, which CI-V cannot drive, so wfweb transmits RTTY as AFSK tones on LSB. The **AFSK** button turns it off (receive only, in the radio's RTTY mode), and closing the bar puts the mode back.
+
+**An SSTV picture never started.** The header (VIS) was missed: press **START** and the panel locks on the sync pulses, names the mode and keeps the lines already heard. Pinning the RX mode instead of AUTO also catches pictures without a header. See [Operating SSTV](Operating-SSTV).
 
 **I cannot reach 60 m from the band picker.** The FT8/FT4 and JS8 band dropdowns list 60 m on rigs that have it. The BAND picker follows the radio's band-stacking registers, and no Icom has a 60 m key ([#116](https://github.com/adecarolis/wfweb/issues/116)).
 

@@ -22,7 +22,7 @@ If the audio chops on Wi-Fi, open FUNC › AUDIO and set the **BUFFER** tile to 
 
 ## Layout
 
-The FT8, JS8 and packet panels stack their panes in portrait and take the full width; markers are dragged with a finger. F-INP (frequency entry) and the BAND and MODE overlays are sized for a thumb. A tablet in landscape gets the desktop layout.
+The FT8, JS8 and packet panels stack their panes in portrait and take the full width, and the SSTV panel puts its RX, TX and GALLERY panes behind tabs; markers are dragged with a finger. F-INP (frequency entry) and the BAND and MODE overlays are sized for a thumb. A tablet in landscape gets the desktop layout.
 
 ## Add to home screen
 

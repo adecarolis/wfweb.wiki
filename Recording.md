@@ -4,7 +4,7 @@
 
 ## Audio
 
-An MP3 of the received audio. While you transmit, your own transmit audio (mic, FT8/FT4, JS8, packet) takes its place, so a rig with MONITOR on is not recorded twice. Stops and saves after 6 hours.
+An MP3 of the received audio. While you transmit, your own transmit audio (mic, CW sidetone, FT8/FT4, JS8, RTTY, SSTV, packet) takes its place, so a rig with MONITOR on is not recorded twice. Stops and saves after 6 hours.
 
 ## Video
 
@@ -13,6 +13,8 @@ The same audio under a 1280 × 720 picture: frequency, mode, filter bandwidth, V
 The picture follows the mode:
 
 - **CW**: with the decoder on, or once you have keyed something, a panel under the waterfall shows the decoder's tone waterfall and the contact as a conversation, what you copied and what you sent, turn by turn.
+- **RTTY**: with the RTTY bar open, the decoder's tuning strip and the contact as a conversation, the copy and your own overs.
+- **SSTV**: with the SSTV panel open, the picture being received as it fills in and the picture being sent, with a line sweeping down it as it goes out.
 - **FT8/FT4**: with the DIGI panel open, the FT8 audio waterfall with its callsign labels, the band activity list, and your own QSO.
 - **JS8**: with the JS8 panel open, the JS8 waterfall, the stations heard, and the message feed with your messages highlighted.
 - **Packet**: with the packet panel open, the modem spectrogram, the frame monitor, and the terminal conversation or the APRS stations heard, whichever tab is selected.

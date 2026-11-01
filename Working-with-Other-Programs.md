@@ -23,7 +23,7 @@ wfweb --remote-log 192.168.1.50          # port 2237 if omitted
 wfweb --remote-log 192.168.1.50:2237 --remote-log-decodes
 ```
 
-Every QSO logged in wfweb (FT8/FT4, JS8, CW, by hand) is sent as a WSJT-X "QSO logged" UDP message, which those programs already understand. `--remote-log-decodes` forwards FT8/FT4 decodes too, which is what GridTracker needs to draw the map. The setting lives on the server only (flags, or `[RemoteLog]` in the settings file), never in a browser. See [Logbook](Logbook).
+Every QSO logged in wfweb (FT8/FT4, JS8, CW, RTTY, SSTV, by hand) is sent as a WSJT-X "QSO logged" UDP message, which those programs already understand. `--remote-log-decodes` forwards FT8/FT4 decodes too, which is what GridTracker needs to draw the map. The setting lives on the server only (flags, or `[RemoteLog]` in the settings file), never in a browser. See [Logbook](Logbook).
 
 ## Jump-to-spot links
 

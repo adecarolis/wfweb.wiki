@@ -1,6 +1,6 @@
 # Logbook
 
-Every QSO logged from FT8/FT4, JS8, CW or by hand goes into one ADIF logbook. The LOG button in the top bar opens it: the list, the Add QSO form (pre-filled with the rig's frequency and mode), and the **Log management** menu.
+Every QSO logged from FT8/FT4, JS8, CW, RTTY, SSTV or by hand goes into one ADIF logbook. The LOG button in the top bar opens it: the list, the Add QSO form (pre-filled with the rig's frequency and mode), and the **Log management** menu.
 
 ## Where the log lives
 

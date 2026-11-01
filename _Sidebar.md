@@ -11,6 +11,8 @@
 
 **Operating**
 - [CW](Operating-CW)
+- [RTTY](Operating-RTTY)
+- [SSTV](Operating-SSTV)
 - [FT8 and FT4](Operating-FT8-FT4)
 - [JS8](Operating-JS8)
 - [FreeDV and RADE](Operating-FreeDV-and-RADE)

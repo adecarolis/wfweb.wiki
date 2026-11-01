@@ -12,12 +12,13 @@ wfweb ships in two flavours. Both run in the browser; they differ in what drives
 | Browser | Chromium-family only (Chrome, Edge, Brave, Arc, Opera) | any |
 | Phone or tablet as the only device | — (no Web Serial on mobile browsers) | ✓ |
 | Headless, multi-user, unattended | — | ✓ |
-| FT8/FT4, JS8, CW, AX.25 packet | ✓ | ✓ |
+| FT8/FT4, JS8, CW, RTTY, SSTV, AX.25 packet | ✓ | ✓ |
 | RADE voice | ✓ | ✓ |
 | Classic FreeDV (700D/700E/1600) | — | ✓ |
 | PSK Reporter / FreeDV Reporter spotting | — | ✓ |
 | Hamlib rigctld for other programs | — | ✓ |
 | Logbook | in the browser | on the server, shared by every browser |
+| SSTV gallery | in the browser | on the server, shared by every browser |
 
 ## Rules of thumb
 

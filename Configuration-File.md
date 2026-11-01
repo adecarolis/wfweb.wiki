@@ -65,6 +65,7 @@ Leave `SerialPortBaud` out unless you need it: rigs with a slow CI-V port (19200
 | `Callsign` / `Grid` | `[Station]` | Station callsign and locator (also set from the gear dialog) | `K1ABC` / `FN42` |
 | `Macro1` … `Macro10` | `[CW]` | CW keyer macros, shared by every browser; `[CALL]` and `[QSO]` are filled in when sent | `CQ CQ DE [CALL] [CALL] K` |
 | `Logbook` | `[General]` | ADIF logbook path; relative paths resolve next to the settings file | `station.adi` |
+| `SstvDir` | `[General]` | [SSTV](Operating-SSTV) gallery directory; relative paths resolve next to the settings file | `sstv` |
 | `Enabled` / `Target` / `Decodes` | `[RemoteLog]` | Remote logging; see [Logbook](Logbook) | `true` / `127.0.0.1:2237` / `false` |
 
 The LAN password is stored in the file as wfview stores it. Keep the file readable by the wfweb user only.

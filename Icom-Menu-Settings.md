@@ -27,6 +27,10 @@ Older rigs cap the CI-V rate below 115200 (IC-7600, IC-7100, IC-9100, IC-706, IC
 
 **MENU › SET › Connectors › ACC/USB AF Beep/Speech… Output**: ships **OFF**. ON sends the radio's own CW sidetone (and its beeps) over USB. Turn it on, and the browser's **TONE** off, when you key from a paddle plugged into the radio and want true full break-in; otherwise leave it off and let the browser make the sidetone. See [Operating CW](Operating-CW).
 
+## RTTY
+
+**MENU › SET › Function › RTTY Mark Frequency** (2125 Hz by default): where the radio puts the mark tone in its RTTY mode. The RTTY bar's mark tone selector must match it, or the decoder listens beside the signal. Leave both at 2125. wfweb transmits RTTY as AFSK on LSB through the same USB audio path as FT8, so nothing else needs setting; see [Operating RTTY](Operating-RTTY).
+
 ## Scope
 
 **Scope Data Output** is switched on by wfweb when it connects; nothing to set. The radio's own scope settings (span, reference level, speed) are driven from the page.

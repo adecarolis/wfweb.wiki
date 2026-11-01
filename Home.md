@@ -1,6 +1,6 @@
 # wfweb wiki
 
-wfweb turns an Icom transceiver (and a few Kenwood and Yaesu models) into a station you operate from a browser: waterfall, audio both ways, SSB, CW with a decoder and keyer, FT8/FT4, JS8, FreeDV and RADE digital voice, and AX.25 packet with APRS. The [README](https://github.com/adecarolis/wfweb#readme) is the overview and the pitch; this wiki is the manual.
+wfweb turns an Icom transceiver (and a few Kenwood and Yaesu models) into a station you operate from a browser: waterfall, audio both ways, SSB, CW with a decoder and keyer, RTTY with a decoder and AFSK keyboard, SSTV pictures, FT8/FT4, JS8, FreeDV and RADE digital voice, and AX.25 packet with APRS. The [README](https://github.com/adecarolis/wfweb#readme) is the overview and the pitch; this wiki is the manual.
 
 The wiki is editable by anyone with a GitHub account. The pages that live or die by your contributions are **[Rig Compatibility](Rig-Compatibility)** and **[Troubleshooting and FAQ](Troubleshooting-and-FAQ)**: if you got a rig working, or hit something and solved it, add a line.
 
@@ -19,6 +19,8 @@ The wiki is editable by anyone with a GitHub account. The pages that live or die
 ## Operating
 
 - [CW](Operating-CW): keyer, macros, decoder, paddle, break-in, sidetone
+- [RTTY](Operating-RTTY): DeepRTTY decoder, auto-tune, AFSK keyboard, macros
+- [SSTV](Operating-SSTV): receive and send pictures, text overlay, the shared gallery
 - [FT8 and FT4](Operating-FT8-FT4)
 - [JS8](Operating-JS8)
 - [FreeDV and RADE](Operating-FreeDV-and-RADE)

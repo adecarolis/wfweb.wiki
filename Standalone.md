@@ -8,7 +8,7 @@ The Standalone build is the whole wfweb page running in the browser, driving a U
 2. Open **https://wfweb.k1fm.us** in Chrome, Edge or another Chromium-family browser (Brave, Arc, Opera).
 3. Click the connection dot in the top-right corner, then **Connect rig**, and pick the rig's USB serial port in the browser's picker. wfweb probes the baud rates and identifies the rig from its CI-V address.
 
-Frequency, mode, filter, audio, FT8/FT4, JS8, CW, AX.25 packet and RADE voice all run in the browser. On later visits the page reconnects to the same port without the picker.
+Frequency, mode, filter, audio, FT8/FT4, JS8, CW, RTTY, SSTV, AX.25 packet and RADE voice all run in the browser. On later visits the page reconnects to the same port without the picker.
 
 Set the radio's CI-V USB menu first, or the scope stays black: see [Icom Menu Settings](Icom-Menu-Settings).
 
@@ -17,7 +17,7 @@ Set the radio's CI-V USB menu first, or the scope stays black: see [Icom Menu Se
 - **USB Icom rigs only.** Kenwood and Yaesu need the [Server](Installing-the-Server).
 - **Chromium-family browsers only.** Firefox and Safari have no Web Serial, and neither do any phone browsers. A phone or tablet operates through the Server build.
 - **No LAN rigs**, no classic FreeDV (700D/700E/1600), no PSK Reporter or FreeDV Reporter spotting, no rigctld. The [build table](Choosing-a-Build) has the full list.
-- The logbook and the CW macros are kept in the browser's storage. Clearing site data clears them; use the log panel's export before you do.
+- The logbook, the CW and RTTY macros and the SSTV gallery are kept in the browser's storage. Clearing site data clears them; use the log panel's export (and the gallery's SAVE) before you do.
 
 ## Self-hosting the page
 
@@ -36,8 +36,8 @@ tools/serve-static.py
 
 `serve-static.py` takes no arguments: it always serves the repository's `dist/` on port 8000 with `Cache-Control: no-store`. Localhost counts as a secure context, so Web Serial works without HTTPS while testing. Public hosting needs HTTPS, since Web Serial refuses plain HTTP.
 
-The RADE, Direwolf and JS8 WebAssembly modems are committed under `resources/web-standalone/wasm/`, so the bundle works out of the box. Rebuilding them from source needs Emscripten and is only required when their C/C++ source changes (`tools/build-direwolf-wasm.sh`, `tools/build-rade-wasm.sh`, `tools/build-js8-wasm.sh`).
+The RADE, Direwolf, JS8 and SSTV WebAssembly modules are committed under `resources/web-standalone/wasm/`, so the bundle works out of the box. Rebuilding them from source is only required when their source changes: Emscripten for the C/C++ modems (`tools/build-direwolf-wasm.sh`, `tools/build-rade-wasm.sh`, `tools/build-js8-wasm.sh`), Rust and `wasm-opt` for SSTV (`tools/build-sstv-wasm.sh`).
 
 ## Trying it with no radio
 
-The page can drive a virtual rig that lives in another tab: open `/?virtual=1&id=1` and `/?virtual=1&id=2` in two tabs of the same browser and the two "stations" hear each other over a BroadcastChannel. It is the test bench the project uses for FT8, JS8, CW and packet, and a way to look around the UI before plugging anything in.
+The page can drive a virtual rig that lives in another tab: open `/?virtual=1&id=1` and `/?virtual=1&id=2` in two tabs of the same browser and the two "stations" hear each other over a BroadcastChannel. It is the test bench the project uses for FT8, JS8, CW, SSTV and packet, and a way to look around the UI before plugging anything in.

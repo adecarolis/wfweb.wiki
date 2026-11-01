@@ -38,7 +38,7 @@ Column meanings: **Server USB / LAN** is the Server build over that connection; 
 
 ## Kenwood and Yaesu (Server build only)
 
-The Standalone build speaks only CI-V. On the Server these rigs use their own CAT dialects through wfview's commanders. Expect frequency, mode and basic control; the mode panels (FT8, JS8, CW, packet) work wherever audio reaches the browser. Band keys do a native band-select rather than recalling a band-stacking register.
+The Standalone build speaks only CI-V. On the Server these rigs use their own CAT dialects through wfview's commanders. Expect frequency, mode and basic control; the mode panels (FT8, JS8, CW, RTTY, SSTV, packet) work wherever audio reaches the browser. Band keys do a native band-select rather than recalling a band-stacking register.
 
 | Rig | Server USB | Server LAN | Scope | Notes |
 |---|:---:|:---:|:---:|---|

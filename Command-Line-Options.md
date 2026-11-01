@@ -43,6 +43,12 @@ Audio between the radio and the browser is otherwise automatic: the browser play
 | `--remote-log-decodes` | Also forward FT8/FT4 decodes to the remote logger | |
 | `--no-remote-log` | Disable remote logging even if the settings file enables it | |
 
+## SSTV
+
+| Flag | Description | Default |
+|---|---|---|
+| `--sstv-dir <dir>` | Where the server keeps the [SSTV](Operating-SSTV) gallery, received and loaded pictures | `<data dir>/sstv` |
+
 ## Process
 
 | Flag | Description | Default |
