@@ -4,7 +4,7 @@ Problems people have actually hit, with what fixed them. Add yours. For anything
 
 ## Connecting
 
-**The browser warns about the certificate.** Expected. The server makes a self-signed certificate on first start because the browser only allows the microphone and audio playback on HTTPS. Accept it once per browser. To use your own, put `wfweb-web.crt` and `wfweb-web.key` in wfweb's data directory ([where things live](Installing-the-Server#where-things-live)).
+**The browser warns about the certificate.** Expected. The server makes a self-signed certificate on first start because the browser only allows the microphone and audio playback on HTTPS. Accept it once per browser. To use your own, start the server with `--cert <file> --key <file>`, or put `wfweb-web.crt` and `wfweb-web.key` in wfweb's data directory ([where things live](Installing-the-Server#where-things-live)).
 
 **The page loads but the UI is frozen, or there is no audio.** You opened port 8081 (the plain-HTTP REST port) instead of 8080. Use `https://<host>:8080`.
 
@@ -24,7 +24,7 @@ Problems people have actually hit, with what fixed them. Add yours. For anything
 
 ## Audio
 
-**No audio in the browser until I click something.** Browsers refuse to start audio before a user gesture. Tap anywhere on the page once; on phones this is every page load.
+**No audio in the browser until I click something.** Browsers refuse to start audio before a user gesture. That is what the start screen is for: the radio is live underneath it, and a click or a key anywhere starts the audio. On phones this is every page load.
 
 **RX audio stutters.** Open FUNC › AUDIO and look at the BUFFER tile: it shows the jitter buffer, which sizes itself to the jitter it measures and reports underruns to the browser console as `[Audio]`. Pin it to 200 ms if a Wi-Fi link keeps catching it out. On a Pi, a USB hub shared with the radio's codec is a common cause.
 
@@ -36,7 +36,17 @@ Problems people have actually hit, with what fixed them. Add yours. For anything
 
 **COMP goes off while I transmit FT8 (or JS8, RTTY, SSTV, FreeDV…).** On purpose. wfweb's digital modes transmit in plain USB/LSB, where the radio keeps the speech compressor in the path, so wfweb switches COMP off just before it keys and back on after. It never switches COMP on if it was off, and FUNC › COMP during the over takes over.
 
+**FT8 (or another digital mode) makes almost no power near the edge of the passband.** The radio's SSB transmit filter (FUNC › **TBW**: WIDE, MID, NAR) is in the path in plain USB/LSB, and on NAR a tone below 500 Hz or above 2500 Hz is cut off. Versions after 0.9.5 hold the filter at WIDE for the transmissions it modulates itself and puts your setting back after, on the rigs that have the setting (IC-7300, IC-7300 Mk2, IC-705, IC-7610, IC-7760, IC-785x, IC-905, IC-9100, IC-9700). The radio keeps one TBW setting with COMP on and another with COMP off, which is why the tile changes when COMP does.
+
+**FreeDV or RADE keys a LAN-connected rig but no power comes out (IC-705, IC-9700).** Up to 0.9.5 the modem audio reached a LAN rig in bursts the radio did not take, while FT8 and the microphone worked on the same link. Later versions send it in real time; confirmed on an IC-705 over Wi-Fi ([#158](https://github.com/adecarolis/wfweb/issues/158)).
+
+**The MIC slider did nothing on my LAN rig.** Up to 0.9.5 it always set the radio's USB MOD level, which a LAN connection does not use. It now sets the level of the input the audio really goes in by, and is labelled **LAN MIC** or **USB MIC** to say which.
+
 **I hear every CW element twice, or the sidetone is late.** Two sidetones exist: the browser's TONE (CW bar, on by default) and the radio's own, which only reaches you over USB with **ACC/USB AF Beep/Speech… Output** ON. Keep one. TONE through Bluetooth headphones is too late to send a paddle by ear, and turns amber to say so. See [Operating CW](Operating-CW).
+
+## Tuner
+
+**TUNE in the top bar is grey on one band and red on another.** The IC-7300 keeps the antenna tuner on or off per band (SET › Function › Tuner › [TUNER] Switch = Auto, the default), and the tag shows what the radio has for the band you are on: grey off, red on, blinking while it tunes. Tap it to switch the tuner; hold it half a second to tune, from off too, like the radio's TUNER key. FUNC › TUNER does the same ([#156](https://github.com/adecarolis/wfweb/issues/156)).
 
 ## Modes
 
@@ -55,6 +65,16 @@ Problems people have actually hit, with what fixed them. Add yours. For anything
 **"Memories not supported on this radio" (IC-718 and other rigs without CI-V memory commands).** wfweb keeps its own memory list for those rigs since 0.9.1 ([#114](https://github.com/adecarolis/wfweb/issues/114)).
 
 **The date in the log is one day off.** The QSO is stamped with the browser's clock, in UTC. Check the device's clock and time zone ([#127](https://github.com/adecarolis/wfweb/issues/127)).
+
+## Shared Station
+
+**Nothing I press does anything; a note says "Take the seat first" or names somebody.** On a [shared station](Shared-Station) one person drives the radio at a time. Press **TAKE** in the strip under the top bar when the seat is free, **ASK** when somebody has it. If the control is dimmed instead, your access level does not include it.
+
+**The admin password is lost.** Stop the server and start it once with `--shared --shared-reset-admin`: it prints a setup code, and entering it in the page with the admin's user name sets a new password.
+
+**`--shared` refuses to start, asking for HTTPS or `--trust-proxy`.** The login cookie must not travel in clear. Leave wfweb on its own HTTPS port, or, behind a proxy that terminates TLS, name the proxy with `--trust-proxy`.
+
+**Docker: the station asks for a setup code after every restart.** The accounts are in `/data`; mount a volume there ([Docker](Docker)).
 
 ## Installing
 

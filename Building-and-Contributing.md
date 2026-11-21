@@ -23,7 +23,7 @@ The C++ under `src/` and `include/` is wfview's radio engine plus wfweb's web se
 
 ## Tests
 
-`pytest tests/` runs the suite: unit tests of the pure C++ helpers, node simulations of the browser modules (CW keyer and paddle, jitter buffer, MIDI), the packet modem loopback, and server tests against a mocked IC-7300. The two-rig bench (`tools/virtualrig` on the server, `/?virtual=1&id=N` in Standalone) runs whole QSOs in FT8, JS8, CW and packet between two virtual rigs with no radio and nothing on the air.
+`pytest tests/` runs the suite: unit tests of the pure C++ helpers, node simulations of the browser modules (CW keyer and paddle, jitter buffer, MIDI), the packet modem loopback, and server tests against a mocked IC-7300, Shared Station's accounts, levels, seat and log among them. The two-rig bench (`tools/virtualrig` on the server, `/?virtual=1&id=N` in Standalone) runs whole QSOs in FT8, JS8, CW and packet between two virtual rigs with no radio and nothing on the air.
 
 Nothing in the tests keys a real radio, and nothing you contribute should either.
 

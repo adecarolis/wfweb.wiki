@@ -14,6 +14,8 @@ Point the client at **Hamlib NET rigctl** (`rigctl -m 2 -r 127.0.0.1:4532`). PTT
 
 The listener binds to `127.0.0.1` only, because the Hamlib protocol has no authentication. `--rigctld-bind-all` opens it to the LAN, PTT included: do that only on a network you trust. Standalone has no rigctld (a browser cannot open a TCP listener).
 
+On a [Shared Station](Shared-Station) rigctld counts as the station's own software: it needs no account and is not held to the seat, which is one more reason to leave it on localhost. TX inhibit and the TX time-out apply to it like to everyone.
+
 The audio for those programs is a separate matter: WSJT-X on the same machine as the server uses the radio's USB codec directly, as it would without wfweb. Whether two programs can hold the codec at once depends on the OS's audio server (PipeWire and PulseAudio mix, bare ALSA does not); do not run the page's FT8 panel and WSJT-X on the same radio at the same time in any case.
 
 ## Remote logging: GridTracker, JTAlert, Log4OM, N1MM…
@@ -42,11 +44,14 @@ Both are optional and work in both builds (Standalone tunes once the rig is conn
 
 ## REST API
 
-Port 8081 (one above the web port) is a plain-HTTP JSON API for scripts and microcontrollers: frequency, mode, VFO, PTT, meters, gains, RX and TX settings, the station identity, CW macros and the logbook (paged listing, ADIF import and export). It is documented in [`REST_API.md`](https://github.com/adecarolis/wfweb/blob/master/REST_API.md). It has no authentication either; keep 8081 on the LAN.
+Port 8081 (one above the web port) is a plain-HTTP JSON API for scripts and microcontrollers: frequency, mode, VFO, PTT, meters, gains, RX and TX settings, the station identity, CW macros and the logbook (paged listing, ADIF import and export). It is documented in [`REST_API.md`](https://github.com/adecarolis/wfweb/blob/master/REST_API.md). Without `--shared` it has no authentication; keep 8081 on the LAN in any case, since it is plain HTTP.
+
+With `--shared` every route needs an account: a script sends an API token (`Authorization: Bearer <token>`), made once from a logged-in browser session as shown in [SHARED_STATION.md](https://github.com/adecarolis/wfweb/blob/master/SHARED_STATION.md#rest). On a shared station a script reads the radio (frequency, mode, meters) and may log a QSO; it never sets the radio. Tuning and transmitting are done from the page, by whoever has the seat, and every write under `/api/v1/radio/` is refused. A local program that must set the radio uses rigctld.
 
 ```bash
 curl http://your-server:8081/api/v1/radio/frequency
-curl -X PUT -H 'Content-Type: application/json' -d '{"frequency": 14074000}' http://your-server:8081/api/v1/radio/frequency
+# setting the radio: without --shared only
+curl -X PUT -H 'Content-Type: application/json' -d '{"hz": 14074000}' http://your-server:8081/api/v1/radio/frequency
 ```
 
 ## wfview and other CI-V clients
@@ -55,4 +60,7 @@ With `-S` (`--no-web`) wfweb runs as a wfview-style rig server with no web UI, f
 
 ## Reaching the station from outside
 
-The web UI has no login, and neither do REST or rigctld. Do not forward 8080, 8081 or 4532 to the Internet. Put the server behind a VPN (WireGuard, Tailscale, ZeroTier) and open the page through it; the self-signed certificate is accepted once per browser as on the LAN.
+Out of the box the web UI has no login, and neither do REST or rigctld: whoever reaches the port can transmit. Do not forward 8080, 8081 or 4532 to the Internet like that.
+
+- **Just you:** put the server behind a VPN (WireGuard, Tailscale, ZeroTier) and open the page through it; the self-signed certificate is accepted once per browser as on the LAN.
+- **You and others:** start the server with `--shared`, which adds accounts, access levels, a single operator's seat and an audit log ([Shared Station](Shared-Station)). A VPN or an identity-aware proxy (Cloudflare Tunnel + Access) in front of it is still the better door than a forwarded port; the deployment options are in [SHARED_STATION.md](https://github.com/adecarolis/wfweb/blob/master/SHARED_STATION.md#deployment). Ports 8081 and 4532 stay on the LAN either way.

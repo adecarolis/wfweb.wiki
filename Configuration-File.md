@@ -67,5 +67,9 @@ Leave `SerialPortBaud` out unless you need it: rigs with a slow CI-V port (19200
 | `Logbook` | `[General]` | ADIF logbook path; relative paths resolve next to the settings file | `station.adi` |
 | `SstvDir` | `[General]` | [SSTV](Operating-SSTV) gallery directory; relative paths resolve next to the settings file | `sstv` |
 | `Enabled` / `Target` / `Decodes` | `[RemoteLog]` | Remote logging; see [Logbook](Logbook) | `true` / `127.0.0.1:2237` / `false` |
+| `CertFile` / `KeyFile` | `[Web]` | Your own HTTPS certificate and key, as `--cert` / `--key` | `/etc/wfweb/fullchain.pem` / `/etc/wfweb/privkey.pem` |
+| `Enabled` | `[Shared]` | [Shared Station](Shared-Station) on, as `--shared` | `true` |
+| `Dir`, `TrustProxy` | `[Shared]` | As `--shared-dir` and `--trust-proxy` | |
+| `Anonymous`, `TxInhibit`, `TxInhibitBands`, `TxTimeoutSecs`, `MaxClients`, `Seat`, `SeatIdleSecs`, `SeatRequestSecs`, `SeatMaxSecs`, `SeatPreemptHigher`, `ListenIn`, `AllowPrivate` | `[Shared]` | The station's rules. The admin sets them in the page (YOU › STATION SETTINGS › RULES) and the server writes them here; the meanings and defaults are in [SHARED_STATION.md](https://github.com/adecarolis/wfweb/blob/master/SHARED_STATION.md#settings) | |
 
-The LAN password is stored in the file as wfview stores it. Keep the file readable by the wfweb user only.
+The LAN password is stored in the file as wfview stores it. Keep the file readable by the wfweb user only. Shared Station's accounts are not in this file: they live in their own directory, with hashed passwords.

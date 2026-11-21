@@ -33,6 +33,18 @@ Audio between the radio and the browser is otherwise automatic: the browser play
 | `--rigctld-port <port>` | Enable the Hamlib rigctld TCP server (4532 is the conventional port) | off |
 | `--rigctld-bind-all` | Bind rigctld to all interfaces. The protocol has no authentication: this exposes PTT to the whole LAN | localhost only |
 | `--no-rigctld` | Disable rigctld even if the settings file enables it | |
+| `--cert <file> --key <file>` | Serve HTTPS with your own certificate and private key (PEM, unencrypted; the certificate file may carry its chain) | a self-signed certificate made on first start |
+
+## Shared Station
+
+Accounts and access control for a station more than one person reaches; see [Shared Station](Shared-Station) and [SHARED_STATION.md](https://github.com/adecarolis/wfweb/blob/master/SHARED_STATION.md).
+
+| Flag | Description | Default |
+|---|---|---|
+| `--shared` | Accounts, login, access levels and the operator's seat. The first start prints a setup code; the first browser to enter it creates the admin | off: no login, anyone who reaches the port can transmit |
+| `--shared-dir <dir>` | Where the accounts, sessions, reservations and the audit log are kept | `<data dir>/shared` |
+| `--shared-reset-admin` | Print a setup code that resets an admin's password or creates a new admin | |
+| `--trust-proxy <cidr>` | Address(es) of a TLS-terminating reverse proxy, comma separated, whose `X-Forwarded-For` / `X-Forwarded-Proto` headers are believed | none |
 
 ## Logbook
 
@@ -59,8 +71,7 @@ Audio between the radio and the browser is otherwise automatic: the browser play
 | `-b --background` | Run as a daemon (Linux, macOS) | foreground |
 | `--no-tui` | Plain log on an interactive terminal instead of the status page. Also `WFWEB_NO_TUI=1` | status page |
 | `-c --clearconfig CONFIRM` | Reset every saved setting and exit | |
-| `--packet-self-test` | Run the Direwolf encode/decode loopback for every baud rate and exit | |
-| `-v --version`, `-? --help` | | |
+| `-v --version`, `-? --help` | A build that is not a tagged release reads `X.Y.Z+dev.<commit>` | |
 
 ## Examples
 
@@ -80,6 +91,12 @@ IC-7600 over USB on a Pi, with the codec pinned, logging to a file, as a service
 
 ```bash
 wfweb --civ 0x7A --serial-port /dev/ttyUSB0 --audio-system 1 --audio-device "USB Audio CODEC" -l /var/log/wfweb.log
+```
+
+A club station with accounts, on its own certificate:
+
+```bash
+wfweb --shared --cert /etc/wfweb/fullchain.pem --key /etc/wfweb/privkey.pem -n "W1XYZ club"
 ```
 
 Two radios, two instances, two settings files and two ports:

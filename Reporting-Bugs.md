@@ -9,7 +9,7 @@ Questions and "is this expected?" go to [Discussions](https://github.com/adecaro
 
 ## What to include
 
-- **Build and version:** Server or Standalone; the version from `wfweb --version`, the release filename, or the page's footer.
+- **Build and version:** Server or Standalone; the version from `wfweb --version`, the release filename, or the page's footer. A build that is not a tagged release reads `0.9.5+dev.<commit>`: quote all of it, the commit is what tells one development build from the next.
 - **Rig and connection:** model, USB or LAN, and for USB whether it is the radio's own port or an interface such as a Digirig.
 - **Where the server runs** (OS, Pi or PC, Docker) and **which browser** on which device opens the page.
 - **The log.** Run the server with debug logging to a file, reproduce, attach the file:
@@ -20,6 +20,7 @@ Questions and "is this expected?" go to [Discussions](https://github.com/adecaro
 
   It has the CI-V traffic, the power and VFO decisions and the cache updates, which is usually enough to see what the radio answered. In Docker, `docker logs` has the plain log; add `--debug` to the run command for the verbose one.
 - **The browser console** for anything on the page: F12 › Console, copy what is red. Audio problems print `[Audio]` lines there.
+- **On a Shared Station**, the account's access level and whether you had the seat.
 - **What you expected** and what happened, with the steps. A screenshot of the page, or a [recording](Recording) from the REC button, often says it faster.
 
 ## What is useful to know before filing

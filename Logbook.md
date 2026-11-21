@@ -9,6 +9,15 @@ Every QSO logged from FT8/FT4, JS8, CW, RTTY, SSTV or by hand goes into one ADIF
 
 Every browser hands its log to the server on first connect, so a log kept in a browser before the server had one is not lost.
 
+## On a Shared Station
+
+With `--shared` the log knows who made each QSO. The server stamps every entry with the call that was on the air (`STATION_CALLSIGN`) and the operator's own callsign (`OPERATOR`), whatever the browser sent.
+
+- **A club call, many operators:** every QSO is under the club call, and the log says which member made it.
+- **A member on their own call:** an account the admin has set to **OWN** identifies with its own callsign while it holds the seat, and those QSOs are that member's, not the club's.
+
+Every account sees the club log and what it logged itself; a member's QSOs under their own call are seen by that member and the admins only. A member edits and deletes the QSOs they logged, admins any. **Download new QSOs** is per callsign, as an upload to LoTW is: an admin gets the club's, a member those made under their own call. Clearing the log and importing ADIF are for admins, and the hand-over of a browser's old local log does not happen. The remote logger receives the QSOs made under the station call. The whole of it is in [SHARED_STATION.md](https://github.com/adecarolis/wfweb/blob/master/SHARED_STATION.md#callsigns-and-the-log).
+
 ## Log management
 
 - Download the QSOs not yet exported as plain ADIF, ready for LoTW, QRZ, Club Log, eQSL.
@@ -36,3 +45,4 @@ The logbook is reachable over the REST API: paged listing, ADIF import and expor
 
 - The QSO time is the **browser's clock**, in UTC. A device with the wrong time zone logs the wrong date.
 - One station callsign, set in the gear dialog, is used by every mode and the log.
+- FT8 and FT4 log by themselves when the QSO completes; see [Operating FT8 and FT4](Operating-FT8-FT4).

@@ -17,6 +17,7 @@ wfweb ships in two flavours. Both run in the browser; they differ in what drives
 | Classic FreeDV (700D/700E/1600) | — | ✓ |
 | PSK Reporter / FreeDV Reporter spotting | — | ✓ |
 | Hamlib rigctld for other programs | — | ✓ |
+| Accounts, access levels, one operator's seat ([Shared Station](Shared-Station)) | — | ✓ |
 | Logbook | in the browser | on the server, shared by every browser |
 | SSTV gallery | in the browser | on the server, shared by every browser |
 
@@ -26,6 +27,7 @@ wfweb ships in two flavours. Both run in the browser; they differ in what drives
 - **You want to operate from a phone, a tablet, or another room:** Server. The phone opens the server's address; the server sits next to the radio (a Raspberry Pi is plenty for everything but RADE).
 - **The radio has Ethernet (IC-7610, IC-9700, IC-7300 Mk2, IC-705 over Wi-Fi):** Server, with `--lan`.
 - **You want the station on 24 hours a day, spotting FT8 or running APRS beacons without a browser attached:** Server.
+- **A club station, or a remote that more than one person uses:** Server, started with `--shared`. See [Shared Station](Shared-Station).
 - **A Kenwood or Yaesu:** Server only, and check [Rig Compatibility](Rig-Compatibility) first.
 
 Both builds share the same page, so what you learn in one carries over to the other.

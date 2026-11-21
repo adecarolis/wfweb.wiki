@@ -24,6 +24,8 @@ On the Server build all of it runs on the server. On Standalone, RADE runs as We
 2. Press **RADE** (or pick a classic mode from the FreeDV menu on the Server build). The indicator bar shows **sync**, **SNR** and the frequency offset while a signal is being decoded.
 3. Enable the mic (the AUDIO / MIC overlay) and use PTT as in SSB. The browser's own microphone is the voice input.
 
+Entering the mode puts GAIN's **MIC** slider at the level the modem is sent at, and leaving it puts your voice level back. That slider is the radio's modulation input level, so in RADE the power follows it: leave it where the mode put it unless the ALC says otherwise.
+
 **Callsign:** your station callsign is sent at the end of each over as RADE's EOO (end-of-over) text, and the callsign of the station you are listening to appears in the indicator bar when their over ends. It arrives after sync is lost, since the EOO is the last frame, so it shows a moment after they unkey.
 
 Hold **MON** to hear the raw modem audio instead of the decoded speech, for tuning onto a signal.
@@ -39,5 +41,6 @@ RADE runs neural network inference in real time: expect roughly 40 % of a mid-ra
 ## Things to know
 
 - The rig must be in **USB** with a normal SSB filter. wfweb switches the compressor off while it transmits.
-- The 300 ms delay between PTT release and the radio unkeying is the EOO frame playing out; it is not a bug.
+- The short delay between PTT release and the radio unkeying (300 ms over USB, a little longer over LAN) is the EOO frame playing out; it is not a bug.
+- LAN-connected rigs: up to 0.9.5 an IC-705 or IC-9700 over LAN keyed in RADE with no power. See [Troubleshooting](Troubleshooting-and-FAQ).
 - The classic modes and the reporter are server-only; see [Choosing a Build](Choosing-a-Build).

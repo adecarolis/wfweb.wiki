@@ -8,11 +8,11 @@ Column meanings: **Server USB / LAN** is the Server build over that connection; 
 
 | Rig | Server USB | Server LAN | Standalone | Scope | CI-V max | Notes |
 |---|:---:|:---:|:---:|:---:|---|---|
-| IC-705 | reported | reported (Wi-Fi) | reported | ✓ | 115200 | The reference portable. TX audio and span fixed in 0.8.x ([#78](https://github.com/adecarolis/wfweb/issues/78), [#79](https://github.com/adecarolis/wfweb/issues/79)). |
+| IC-705 | reported | reported (Wi-Fi) | reported | ✓ | 115200 | The reference portable. TX audio and span fixed in 0.8.x ([#78](https://github.com/adecarolis/wfweb/issues/78), [#79](https://github.com/adecarolis/wfweb/issues/79)). RADE / FreeDV transmit over Wi-Fi needs a version after 0.9.5 ([#158](https://github.com/adecarolis/wfweb/issues/158)). |
 | IC-7300 | **bench rig** | — (no LAN) | reported | ✓ | 115200 | The reference rig; most testing happens here. See [Icom Menu Settings](Icom-Menu-Settings) for the CI-V USB menu. |
 | IC-7300 Mk2 | reported | reported | | ✓ | 115200 | Memory write fixed in 0.9.1 ([#111](https://github.com/adecarolis/wfweb/issues/111)). |
 | IC-7610 | reported | reported | | ✓ | 115200 | ANT 1/2 and RX ANT ([#76](https://github.com/adecarolis/wfweb/issues/76)). Web mic over LAN needs DATA OFF MOD = LAN ([#72](https://github.com/adecarolis/wfweb/issues/72)). |
-| IC-9700 | | reported | | ✓ | 115200 | |
+| IC-9700 | | reported | | ✓ | 115200 | RADE / FreeDV keyed with no power over LAN up to 0.9.5; fixed after it, not yet confirmed on this rig ([#158](https://github.com/adecarolis/wfweb/issues/158)). |
 | IC-7100 | | — | | ✓ | 19200 | |
 | IC-7600 | reported | — | | ✓ | 19200 | Several fixes in 0.8.x ([#97](https://github.com/adecarolis/wfweb/issues/97), [#99](https://github.com/adecarolis/wfweb/issues/99), [#108](https://github.com/adecarolis/wfweb/issues/108)). Power-on only via [REMOTE]; USB goes dead in standby ([#104](https://github.com/adecarolis/wfweb/issues/104)). |
 | IC-7200 | | — | | — | 19200 | No scope on the radio. |

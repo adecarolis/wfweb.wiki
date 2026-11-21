@@ -6,9 +6,9 @@ The Standalone build is the whole wfweb page running in the browser, driving a U
 
 1. Plug the Icom into the computer with its USB cable.
 2. Open **https://wfweb.k1fm.us** in Chrome, Edge or another Chromium-family browser (Brave, Arc, Opera).
-3. Click the connection dot in the top-right corner, then **Connect rig**, and pick the rig's USB serial port in the browser's picker. wfweb probes the baud rates and identifies the rig from its CI-V address.
+3. Press **PAIR USB RIG** on the start screen and pick the rig's USB serial port in the browser's picker. wfweb probes the baud rates and identifies the rig from its CI-V address.
 
-Frequency, mode, filter, audio, FT8/FT4, JS8, CW, RTTY, SSTV, AX.25 packet and RADE voice all run in the browser. On later visits the page reconnects to the same port without the picker.
+Frequency, mode, filter, audio, FT8/FT4, JS8, CW, RTTY, SSTV, AX.25 packet and RADE voice all run in the browser. On later visits the start screen is down to its button, **CLICK TO START**, and the page reconnects to the same port without the picker.
 
 Set the radio's CI-V USB menu first, or the scope stays black: see [Icom Menu Settings](Icom-Menu-Settings).
 
@@ -16,7 +16,7 @@ Set the radio's CI-V USB menu first, or the scope stays black: see [Icom Menu Se
 
 - **USB Icom rigs only.** Kenwood and Yaesu need the [Server](Installing-the-Server).
 - **Chromium-family browsers only.** Firefox and Safari have no Web Serial, and neither do any phone browsers. A phone or tablet operates through the Server build.
-- **No LAN rigs**, no classic FreeDV (700D/700E/1600), no PSK Reporter or FreeDV Reporter spotting, no rigctld. The [build table](Choosing-a-Build) has the full list.
+- **No LAN rigs**, no classic FreeDV (700D/700E/1600), no PSK Reporter or FreeDV Reporter spotting, no rigctld, no accounts ([Shared Station](Shared-Station) is the server's). The [build table](Choosing-a-Build) has the full list.
 - The logbook, the CW and RTTY macros and the SSTV gallery are kept in the browser's storage. Clearing site data clears them; use the log panel's export (and the gallery's SAVE) before you do.
 
 ## Self-hosting the page

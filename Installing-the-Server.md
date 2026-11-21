@@ -80,29 +80,46 @@ Add `--civ 0x<addr>` for a non-default CI-V address. To start with the LAN sessi
 
 ### Open the page
 
-Open `https://<host>:8080` and accept the self-signed certificate warning. The certificate is generated on first start and kept in wfweb's data directory; to use your own, put `wfweb-web.crt` and `wfweb-web.key` there. Port 8081 is the plain-HTTP REST API for scripts; do not open the UI there.
+Open `https://<host>:8080` and accept the self-signed certificate warning. The certificate is generated on first start and kept in wfweb's data directory; to use your own, start with `--cert <file> --key <file>` (or put `wfweb-web.crt` and `wfweb-web.key` in that directory). Port 8081 is the plain-HTTP REST API for scripts; do not open the UI there.
+
+The page comes up behind a start screen: the radio is already live underneath, and a click or a key anywhere starts the audio, which a browser plays only after a gesture.
+
+### Who else can open it
+
+Out of the box there is no login: anyone who can reach port 8080 can tune the radio and key the transmitter. That is right for a home LAN and nowhere else. For a club station, a remote you share, or anything reachable from outside, start the server with `--shared`: see [Shared Station](Shared-Station).
 
 ### The terminal status page
 
-Started from an interactive terminal, wfweb shows a status page instead of the scrolling log: the URL to open for each network address, the rig and its connection, frequency and mode, connected browsers, the REST and rigctld ports, the log file and the last warning. `l` switches to the live log and back, `q` or Ctrl-C quits. Under systemd, with `-b`, in Docker, or piped, you get the plain log. `--no-tui` forces the plain log on a terminal too.
+Started from an interactive terminal, wfweb shows a status page instead of the scrolling log: the URL to open for each network address, the rig and its connection, frequency and mode, connected browsers, the access mode (open, or Shared Station, with the setup code while no admin exists), the REST and rigctld ports, the log file and the last warning. `l` switches to the live log and back, `q` or Ctrl-C quits. Under systemd, with `-b`, in Docker, or piped, you get the plain log. `--no-tui` forces the plain log on a terminal too.
 
 ## Starting at boot (systemd)
 
-`make install` and the `.deb` install a unit template. Enable it for the user whose settings you want:
+`make install` and the `.deb` install two units. Enable one of them, not both: they would fight over the web port and the rig's serial port.
+
+**The user unit** runs inside your session, next to PipeWire, so wfweb and other programs (WSJT-X, fldigi, a recorder) can use the rig's USB audio at the same time:
+
+```bash
+systemctl --user enable --now wfweb
+sudo loginctl enable-linger $USER
+```
+
+Without linger the unit lives only while you are logged in, on the desktop or over SSH; with it, wfweb starts at boot and stays up.
+
+**The system unit** is for a machine where wfweb is the only program using the rig. It has no session, so wfweb opens the rig's audio device directly and nothing else can use it. The instance name is the account to run as (not root):
 
 ```bash
 sudo systemctl enable --now wfweb@$USER
 ```
 
-For the AppImage, point a unit's `ExecStart` at the file; `systemd/wfweb@.service` in the repository is the template to copy.
+For the AppImage, point a unit's `ExecStart` at the file; `systemd/wfweb.service` and `systemd/wfweb@.service` in the repository are the templates to copy.
 
 ## Where things live
 
 | | Linux | Docker |
 |---|---|---|
 | Settings | `~/.config/wfweb/wfweb.conf` | `/data/wfweb/wfweb.conf` |
-| Certificate, logbook | `~/.local/share/wfweb/wfweb/` | `/data/wfweb/wfweb/` |
+| Certificate, logbook (`logbook.adi`), SSTV gallery (`sstv/`), Shared Station accounts and audit log (`shared/`) | `~/.local/share/wfweb/wfweb/` | `/data/wfweb/wfweb/` |
 | Log file | `/tmp/wfweb-*.log` (or `-l <file>`) | container stdout |
 | Rig files | `/usr/local/share/wfview/rigs` (or next to the binary) | in the image |
 
-Windows and macOS use the platform's equivalents under the user profile. `--settings <file>` moves the settings file; `--logbook <file>` moves the log.
+Windows and macOS use the platform's equivalents under the user profile. `--settings <file>` moves the settings file, `--logbook <file>` the log, `--sstv-dir <dir>` the gallery, `--shared-dir <dir>` the accounts.

@@ -18,6 +18,7 @@
 - [FreeDV and RADE](Operating-FreeDV-and-RADE)
 - [Packet and APRS](Operating-Packet-and-APRS)
 - [Phones and Tablets](Phones-and-Tablets)
+- [Shared Station](Shared-Station)
 - [Logbook](Logbook)
 - [Recording](Recording)
 

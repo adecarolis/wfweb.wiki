@@ -12,6 +12,7 @@ The wiki is editable by anyone with a GitHub account. The pages that live or die
 | Use it with a USB Icom and nothing installed | [Standalone](Standalone) |
 | Install the server on Linux, a Pi, macOS or Windows | [Installing the Server](Installing-the-Server) |
 | Run it in Docker | [Docker](Docker) |
+| Let other people use the station, with logins | [Shared Station](Shared-Station) |
 | Check whether my radio works | [Rig Compatibility](Rig-Compatibility) |
 | Set the radio's menus so audio and the scope reach wfweb | [Icom Menu Settings](Icom-Menu-Settings) |
 | Fix something | [Troubleshooting and FAQ](Troubleshooting-and-FAQ) |
@@ -26,6 +27,7 @@ The wiki is editable by anyone with a GitHub account. The pages that live or die
 - [FreeDV and RADE](Operating-FreeDV-and-RADE)
 - [Packet and APRS](Operating-Packet-and-APRS)
 - [Phones and Tablets](Phones-and-Tablets): key lock, PTT row, latching PTT
+- [Shared Station](Shared-Station): accounts, access levels, the operator's seat, the schedule
 - [Logbook](Logbook): the shared ADIF log, export, remote logging
 - [Recording](Recording): MP3 and video from the REC button
 
@@ -41,5 +43,5 @@ The wiki is editable by anyone with a GitHub account. The pages that live or die
 
 - [Releases](https://github.com/adecarolis/wfweb/releases) and the [changelog](https://github.com/adecarolis/wfweb/blob/master/CHANGELOG)
 - [Discussions](https://github.com/adecarolis/wfweb/discussions) for questions, setups and ideas; [Issues](https://github.com/adecarolis/wfweb/issues) for bugs
-- [REST API](https://github.com/adecarolis/wfweb/blob/master/REST_API.md), [Docker details](https://github.com/adecarolis/wfweb/blob/master/DOCKER.md), [building from source](https://github.com/adecarolis/wfweb/blob/master/BUILDING.md) in the repository
+- [REST API](https://github.com/adecarolis/wfweb/blob/master/REST_API.md), [Shared Station setup](https://github.com/adecarolis/wfweb/blob/master/SHARED_STATION.md), [Docker details](https://github.com/adecarolis/wfweb/blob/master/DOCKER.md), [building from source](https://github.com/adecarolis/wfweb/blob/master/BUILDING.md) in the repository
 - Upstream: [wfview](https://wfview.org), whose radio engine wfweb is built on
