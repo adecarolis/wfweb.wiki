@@ -2,6 +2,8 @@
 
 Slow-scan TV, receive and transmit, in both builds and in the browser. The codec is the [sstv](https://github.com/unexcellent/sstv) Rust crate (MIT, the engine behind [slowscan.space](https://slowscan.space)), compiled to WebAssembly, with wfweb's own front end for finding pictures in noise.
 
+<img src="images/sstv/screen.png" width="800" alt="The SSTV panel: a received Robot 36 picture on the left, a picture with a text overlay ready to send on the right">
+
 ## Opening the panel
 
 **MODE › SSTV** opens the panel in place of the scope. It keeps the rig's voice mode (USB, LSB, FM, AM: SSTV on 2 m and from the ISS is FM) and otherwise sets USB. The **BAND** list tunes the usual SSTV frequencies and sets their mode:
@@ -28,6 +30,8 @@ On a desktop the RX and TX pictures sit side by side and the **GALLERY** button 
 
 With the RX mode on **AUTO**, the panel reads the VIS header that starts every picture and decodes in the mode it names. It reads the header down to about -3 dB SNR; the picture itself needs more than that (it is noisy at +6 dB and mush at 0 dB), so a weak picture is still caught from its start. The picture fills in row by row. A new header heard while a picture is coming in cuts it short and starts the new one, so a station that stops early never leaves the decoder deaf for a whole picture's length.
 
+<img src="images/sstv/receiving.png" width="800" alt="A picture coming in row by row">
+
 - **START** is for a picture whose header you missed (you tuned in late, or it was lost in QRM). The panel locks on the next three line sync pulses, names the mode from their spacing (or uses the RX mode, if one is pinned), and begins the picture with the lines it heard before you pressed: it comes out complete, only shifted up by the lines that went by before.
 - **A pinned RX mode** also locks on the sync pulses alone, without a header and without START.
 - **DISCARD** drops the picture being received and waits for the next; **SAVE** downloads the one on screen as PNG.
@@ -51,6 +55,8 @@ wfweb sets the transmit audio level and switches the speech compressor off for t
 ## Gallery
 
 Two sections: **RECEIVED** (every decoded picture) and **LOADED** (every picture picked for transmission, scaled to 640 pixels at most). A picture opens in a viewer with **TO TX**, **PIP**, **SAVE** (PNG) and **DELETE** (press twice).
+
+<img src="images/sstv/gallery.png" width="800" alt="The gallery, RECEIVED and LOADED">
 
 - **Server build:** the gallery is kept on the server, as `<id>.png` + `<id>.json` files in `<data dir>/sstv` (`--sstv-dir <dir>` or `SstvDir=` in the [settings file](Configuration-File) puts it elsewhere). Every browser sees the same gallery, and a picture received or deleted on one appears or goes on the others at once. In [Docker](Docker) it is under the `/data` volume, and the log warns if it is not persistent. It is also reachable over REST (`/api/v1/sstv/images`, see [`REST_API.md`](https://github.com/adecarolis/wfweb/blob/master/REST_API.md)).
 - **Standalone:** the gallery is kept in the browser (IndexedDB), shared between tabs of the same site. Clearing site data clears it.

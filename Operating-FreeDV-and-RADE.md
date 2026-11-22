@@ -24,9 +24,13 @@ On the Server build all of it runs on the server. On Standalone, RADE runs as We
 2. Press **RADE** (or pick a classic mode from the FreeDV menu on the Server build). The indicator bar shows **sync**, **SNR** and the frequency offset while a signal is being decoded.
 3. Enable the mic (the AUDIO / MIC overlay) and use PTT as in SSB. The browser's own microphone is the voice input.
 
+<img src="images/freedv/receiving.png" width="800" alt="Receiving RADE: SYNC and SNR in the indicator bar">
+
 Entering the mode puts GAIN's **MIC** slider at the level the modem is sent at, and leaving it puts your voice level back. That slider is the radio's modulation input level, so in RADE the power follows it: leave it where the mode put it unless the ALC says otherwise.
 
 **Callsign:** your station callsign is sent at the end of each over as RADE's EOO (end-of-over) text, and the callsign of the station you are listening to appears in the indicator bar when their over ends. It arrives after sync is lost, since the EOO is the last frame, so it shows a moment after they unkey.
+
+<img src="images/freedv/callsign.png" width="800" alt="The end of the over: the callsign decoded from the EOO frame">
 
 Hold **MON** to hear the raw modem audio instead of the decoded speech, for tuning onto a signal.
 

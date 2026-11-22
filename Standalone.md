@@ -8,6 +8,8 @@ The Standalone build is the whole wfweb page running in the browser, driving a U
 2. Open **https://wfweb.k1fm.us** in Chrome, Edge or another Chromium-family browser (Brave, Arc, Opera).
 3. Press **PAIR USB RIG** on the start screen and pick the rig's USB serial port in the browser's picker. wfweb probes the baud rates and identifies the rig from its CI-V address.
 
+<img src="images/standalone/connect.png" width="800" alt="The Standalone start screen">
+
 Frequency, mode, filter, audio, FT8/FT4, JS8, CW, RTTY, SSTV, AX.25 packet and RADE voice all run in the browser. On later visits the start screen is down to its button, **CLICK TO START**, and the page reconnects to the same port without the picker.
 
 Set the radio's CI-V USB menu first, or the scope stays black: see [Icom Menu Settings](Icom-Menu-Settings).

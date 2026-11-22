@@ -2,6 +2,8 @@
 
 **REC** in the top bar records what you hear, in either build, entirely in the browser; the server stores nothing. Pick a type from its menu, tap the button again to stop, and the file downloads to the device you are operating from.
 
+<img src="images/recording/menu.png" width="131" alt="The REC menu: Audio (MP3), Video (MP4)">
+
 ## Audio
 
 An MP3 of the received audio. While you transmit, your own transmit audio (mic, CW sidetone, FT8/FT4, JS8, RTTY, SSTV, packet) takes its place, so a rig with MONITOR on is not recorded twice. Stops and saves after 6 hours.

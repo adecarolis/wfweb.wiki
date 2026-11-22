@@ -2,6 +2,8 @@
 
 Everything on this page works in both builds and runs in the browser. Put the rig in RTTY (**MODE › RTTY**; press it again while in RTTY for RTTY-R) and the RTTY bar opens at the bottom of the scope, as the CW bar does. Leaving the mode closes it.
 
+<img src="images/rtty/screen.png" width="800" alt="The RTTY bar copying a station: tuning strip, decoded text with the newest characters dim, macros">
+
 ## Decoder
 
 The decoder is the [DeepRTTY](https://github.com/e04/DeepRTTY) neural model (MIT) on ONNX Runtime Web, the runtime the CW decoder uses, for 45.45 Bd with a 170 Hz shift. It starts by itself when the bar opens, and **DECODE** switches it off and on. The model is about 6 MB, fetched once and kept in the browser.

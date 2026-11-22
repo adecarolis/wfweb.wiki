@@ -6,9 +6,13 @@ The page is the same on every device; on a touch screen the operating controls c
 
 The **padlock** in the scope's bottom-right corner locks every control but PTT, as on a handheld: no accidental band change in a pocket or on a car seat. **Tap** to lock, **hold about a second** to unlock (the ring fills). Locking closes any open panel. A tap elsewhere while locked nudges the padlock with "hold to unlock".
 
+<img src="images/phones/locked.png" width="300" alt="A phone with the key lock on">
+
 ## PTT
 
 In voice modes the bottom bar becomes four soft keys with a **full-width PTT row** under them in portrait (double width in landscape). Hold it to talk.
+
+<img src="images/phones/main.png" width="300" alt="A phone in portrait: four soft keys and the full-width PTT row">
 
 **Latching:** hold PTT, slide the finger up into the lock cap and release there. The radio stays keyed, the button reads "TX LOCKED · tap to stop" with a timer, and a tap stops it. A tap can never latch by itself. The latch ends after 3 minutes at most, when the page is hidden (a call comes in, you switch apps), and, on the Server build, if the browser that keyed the radio disconnects: the server remembers which browser keyed it and unkeys the rig itself.
 

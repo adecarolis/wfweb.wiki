@@ -6,6 +6,8 @@ The DIGI panel decodes and transmits FT8 and FT4 in the browser (the [ft8ts](htt
 
 Press **FT8** (or **FT4**) among the mode keys. The panel takes the place of the scope: an audio waterfall of the 3 kHz passband with the callsign of every decode drawn where it was heard, the band activity list on the left, and your QSO (messages to you, your transmissions, logged contacts) on the right. The band dropdown retunes the rig to the standard FT8 or FT4 frequency for the band, 60 m included on rigs that have it. Opening the panel puts the rig in USB and retunes to the dial frequency; closing it puts the frequency, mode and filter back where they were unless you changed band inside.
 
+<img src="images/ft8/panel.png" width="800" alt="The FT8 panel with a QSO just logged: band activity on the left, the QSO on the right, the audio waterfall below">
+
 Set the **station callsign and grid** in the gear dialog first; the panel refuses to transmit without them. One callsign feeds every mode. (On a [Shared Station](Shared-Station) the callsign is the one the server puts on the air for whoever has the seat, and only an admin edits it.)
 
 ## Markers

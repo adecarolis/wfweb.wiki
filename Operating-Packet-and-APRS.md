@@ -19,6 +19,12 @@ A complete AX.25 packet station in the browser: frame monitor, connected-mode QS
 4. **File transfer:** with a connection up, choose a file to send with YAPP; a receive is accepted automatically into a download.
 5. **APRS tab:** stations heard with their last position and comment, a map of them, and the beacon composer (position, symbol, comment) with a schedule. On the Server build the beacon keeps firing with no browser attached; that is intentional.
 
+<img src="images/packet/terminal.png" width="800" alt="A connected-mode QSO at 1200 baud: the monitor above, the terminal below">
+
+<img src="images/packet/aprs-stations.png" width="800" alt="The APRS tab: stations heard and the beacon composer">
+
+<img src="images/packet/aprs-map.png" width="800" alt="The APRS station map">
+
 Station callsign and SSID come from the gear dialog.
 
 ## 9600 baud

@@ -2,6 +2,8 @@
 
 Everything on this page works in both builds and runs in the browser. Switch the rig to CW or CW-R and the CW bar appears under the scope.
 
+<img src="images/cw/screen.png" width="800" alt="The CW bar: the decoder copy of a CQ, the macros, and the answer being keyed">
+
 ## Keyer and macros
 
 Text typed in the CW bar's input, or sent from a macro, is keyed by the **radio's own keyer** (CI-V has a "send this text" command but no key-down, which is why the page cannot key a paddle element by element). wfweb paces the text to the radio so the keyer never runs dry and never overflows; a `^XX` prosign is sent as one character. Characters the keyer has no code for are dropped before they reach the radio.
@@ -33,6 +35,8 @@ The filter band on the decoder's tone waterfall is where it listens; keep the si
 ## Paddle
 
 A paddle is **text entry, not keying**: the iambic keyer in the browser (mode A or B, paddles swappable, or a straight key with adaptive speed) sounds through TONE at once, decodes your elements into characters, and hands each character to the radio's keyer, which sends it one character behind your fist. A slip goes out as its nearest character rather than a gap. The radio's own late sidetone is muted while you send. Paddle input is ignored outside CW / CW-R; the first contact opens the CW bar.
+
+<img src="images/cw/paddle-window.png" width="520" alt="The PADDLE window">
 
 **PADDLE**, at the end of the CALL/QSO row, opens the paddle settings with a lamp per contact to check the wiring. A paddle reaches wfweb through:
 

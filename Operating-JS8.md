@@ -6,6 +6,8 @@ JS8 brings JS8Call-style keyboard-to-keyboard messaging into the browser: a chat
 
 Press **JS8** among the mode keys. The panel replaces the scope: the audio waterfall with the JS8 decode region marked, the **Heard** list with each station's SNR, and the message feed. The band dropdown retunes to the JS8 frequency for the band. Like FT8, opening the panel puts the rig in USB and retunes; closing it restores the VFO.
 
+<img src="images/js8/screen.png" width="800" alt="The JS8 panel: the Heard list, a QSO tab with a directed message received and the answer going out">
+
 ## Submodes
 
 | Submode | Slot |

@@ -2,6 +2,8 @@
 
 Every QSO logged from FT8/FT4, JS8, CW, RTTY, SSTV or by hand goes into one ADIF logbook. The LOG button in the top bar opens it: the list, the Add QSO form (pre-filled with the rig's frequency and mode), and the **Log management** menu.
 
+<img src="images/logbook/window.png" width="700" alt="The QSO log window">
+
 ## Where the log lives
 
 - **Server build:** a file on the server, `logbook.adi` in wfweb's data directory (`~/.local/share/wfweb/wfweb/` on Linux, `/data/wfweb/wfweb/` in Docker); `--logbook <file>` puts it elsewhere. It is shared by every browser and sized for a lifetime log. Each QSO carries your station callsign as `STATION_CALLSIGN`.
