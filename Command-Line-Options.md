@@ -41,9 +41,9 @@ Accounts and access control for a station more than one person reaches; see [Sha
 
 | Flag | Description | Default |
 |---|---|---|
-| `--shared` | Accounts, login, access levels and the operator's seat. The first start prints a setup code; the first browser to enter it creates the admin | off: no login, anyone who reaches the port can transmit |
+| `--shared` | Accounts, login, access levels and the operator's seat. The first start prints a setup code; the first browser to enter it creates the admin. Cannot be combined with `--no-web` (the rig server has its own users and none of this) | off: no login, anyone who reaches the port can transmit |
 | `--shared-dir <dir>` | Where the accounts, sessions, reservations and the audit log are kept | `<data dir>/shared` |
-| `--shared-reset-admin` | Print a setup code that resets an admin's password or creates a new admin | |
+| `--shared-reset-admin` | Print a setup code that gives the account you name a new password and makes it an enabled admin, or creates a new admin | |
 | `--trust-proxy <cidr>` | Address(es) of a TLS-terminating reverse proxy, comma separated, whose `X-Forwarded-For` / `X-Forwarded-Proto` headers are believed | none |
 
 ## Logbook

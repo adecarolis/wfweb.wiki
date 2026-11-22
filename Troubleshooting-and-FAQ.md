@@ -70,7 +70,17 @@ Problems people have actually hit, with what fixed them. Add yours. For anything
 
 **Nothing I press does anything; a note says "Take the seat first" or names somebody.** On a [shared station](Shared-Station) one person drives the radio at a time. Press **TAKE** in the strip under the top bar when the seat is free, **ASK** when somebody has it. If the control is dimmed instead, your access level does not include it.
 
-**The admin password is lost.** Stop the server and start it once with `--shared --shared-reset-admin`: it prints a setup code, and entering it in the page with the admin's user name sets a new password.
+**"Too many attempts" at the login.** Five wrong passwords from the same address lock that address out for a minute, twice as long on every further miss, 15 minutes at most. Wait it out; an admin who is locked out and in a hurry uses the next entry. A restart of the server clears the counts.
+
+**"The station is full."** The admin set a limit on connections (20 by default; RULES › Connections at once). Close a tab you forgot, or ask the admin to raise it. Admins always get in.
+
+**The admin password is lost.** Stop the server and start it once with `--shared --shared-reset-admin`: it prints a setup code, and entering it in the page with the admin's user name sets a new password (and ends that account's sessions and API tokens).
+
+**Behind a proxy: the page loads but stays disconnected, or every change answers "cross-site request refused".** The proxy rewrites the `Host` header, so the page's own requests look like another site's. Pass it through as the browser sent it (nginx: `proxy_set_header Host $host;`).
+
+**Behind a proxy: "log in over HTTPS" though the address bar says https.** The proxy tells wfweb the browser came in over plain HTTP (`X-Forwarded-Proto: http`), or wfweb was not told to believe the proxy: name it with `--trust-proxy`, and serve the station over HTTPS only.
+
+**A script gets 403 "manage accounts from a logged-in browser".** API tokens read the station and log; accounts, passwords and tokens are managed from the page (or with the session cookie of a login).
 
 **`--shared` refuses to start, asking for HTTPS or `--trust-proxy`.** The login cookie must not travel in clear. Leave wfweb on its own HTTPS port, or, behind a proxy that terminates TLS, name the proxy with `--trust-proxy`.
 

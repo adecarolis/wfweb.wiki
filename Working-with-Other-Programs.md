@@ -14,7 +14,7 @@ Point the client at **Hamlib NET rigctl** (`rigctl -m 2 -r 127.0.0.1:4532`). PTT
 
 The listener binds to `127.0.0.1` only, because the Hamlib protocol has no authentication. `--rigctld-bind-all` opens it to the LAN, PTT included: do that only on a network you trust. Standalone has no rigctld (a browser cannot open a TCP listener).
 
-On a [Shared Station](Shared-Station) rigctld counts as the station's own software: it needs no account and is not held to the seat, which is one more reason to leave it on localhost. TX inhibit and the TX time-out apply to it like to everyone.
+On a [Shared Station](Shared-Station) rigctld counts as the station's own software: it needs no account and is not held to the seat, so it tunes and keys whoever has the seat. That is one more reason to leave it on localhost; started with `--rigctld-bind-all` under `--shared`, the server warns in its log. TX inhibit holds for its key and for CW it sends (`send_morse`), the TX time-out for its key, and both are named in the audit log as `rigctld`.
 
 The audio for those programs is a separate matter: WSJT-X on the same machine as the server uses the radio's USB codec directly, as it would without wfweb. Whether two programs can hold the codec at once depends on the OS's audio server (PipeWire and PulseAudio mix, bare ALSA does not); do not run the page's FT8 panel and WSJT-X on the same radio at the same time in any case.
 
@@ -46,7 +46,7 @@ Both are optional and work in both builds (Standalone tunes once the rig is conn
 
 Port 8081 (one above the web port) is a plain-HTTP JSON API for scripts and microcontrollers: frequency, mode, VFO, PTT, meters, gains, RX and TX settings, the station identity, CW macros and the logbook (paged listing, ADIF import and export). It is documented in [`REST_API.md`](https://github.com/adecarolis/wfweb/blob/master/REST_API.md). Without `--shared` it has no authentication; keep 8081 on the LAN in any case, since it is plain HTTP.
 
-With `--shared` every route needs an account: a script sends an API token (`Authorization: Bearer <token>`), made once from a logged-in browser session as shown in [SHARED_STATION.md](https://github.com/adecarolis/wfweb/blob/master/SHARED_STATION.md#rest). On a shared station a script reads the radio (frequency, mode, meters) and may log a QSO; it never sets the radio. Tuning and transmitting are done from the page, by whoever has the seat, and every write under `/api/v1/radio/` is refused. A local program that must set the radio uses rigctld.
+With `--shared` every route needs an account: a script sends an API token (`Authorization: Bearer <token>`), made once from a logged-in browser session as shown in [SHARED_STATION.md](https://github.com/adecarolis/wfweb/blob/master/SHARED_STATION.md#rest). On a shared station a script reads the radio (frequency, mode, meters) and may log a QSO; it never sets the radio. Tuning and transmitting are done from the page, by whoever has the seat, and every write under `/api/v1/radio/` is refused. An admin's token can also set the rules (TX inhibit, for one); accounts and passwords are managed from a logged-in browser, never with a token. A local program that must set the radio uses rigctld.
 
 ```bash
 curl http://your-server:8081/api/v1/radio/frequency

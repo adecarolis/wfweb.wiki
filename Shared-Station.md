@@ -16,9 +16,9 @@ A shared station has one more row under the top bar. The left end says whose **s
 
 <img src="images/shared-station/login-sheet.png" width="368" alt="The login sheet">
 
-The admin gives you a user name and a password. A login lasts up to 30 days; **LOG OUT** is in the `YOU` menu. Five wrong passwords lock the name for a minute, longer on every further miss.
+The admin gives you a user name and a password. A login lasts up to 30 days; **LOG OUT** is in the `YOU` menu, and logging out gives up the seat if you have it. Five wrong passwords from the same place lock it out for a minute, longer on every further miss.
 
-**YOU › CHANGE PASSWORD** sets a new one: the current password, then the new one twice, eight characters or more.
+**YOU › CHANGE PASSWORD** sets a new one: the current password, then the new one twice, eight characters or more. This browser stays logged in; your other browsers and devices are logged out.
 
 <img src="images/shared-station/password-sheet.png" width="360" alt="Change password: current, new, new again">
 
@@ -30,8 +30,8 @@ Your level is next to your name: <img src="images/shared-station/you-tag.png" wi
 
 | Level | You may |
 |---|---|
-| `listen` | hear the receiver, see the scope and meters, run the decoders (CW, FT8, RTTY, SSTV) |
-| `control` | tune, change mode, filters, gains, scope, recall memories |
+| `listen` | hear the receiver, see the scope and meters, run the decoders (CW, FT8, RTTY, SSTV) on what the radio is hearing |
+| `control` | take the seat; tune, change mode, filters, gains, scope, recall memories |
 | `operate` | transmit: PTT, CW, FT8, JS8, RTTY, SSTV, packet, the tuner; write the logbook |
 | `admin` | everything, plus accounts, the rules and the schedule |
 
@@ -52,9 +52,9 @@ One person drives the radio at a time: the one who has the seat. Everybody else 
 | <img src="images/shared-station/seat-grace.png" width="149" alt="kept for maria, 29 s"> | maria's connection dropped; the seat waits 30 s. | |
 | <img src="images/shared-station/seat-reserved.png" width="127" alt="reserved for lee"> | A reserved slot is running and its owner is not here yet. | |
 
-Touching the radio without the seat changes nothing. A note says why, and while the seat is free the TAKE button blinks:
+Touching the radio without the seat changes nothing. A red note in the middle of the screen says why, and while the seat is free the TAKE button blinks:
 
-<img src="images/shared-station/toast-take-first.png" width="239" alt="Take the seat first"> <img src="images/shared-station/toast-held.png" width="280" alt="maria has the seat, press ASK">
+<img src="images/shared-station/toast-take-first.png" width="418" alt="Take the seat first"> <img src="images/shared-station/toast-held.png" width="490" alt="maria has the seat, press ASK">
 
 ### Asking, and being asked
 
@@ -62,7 +62,7 @@ When somebody asks for your seat, this bar appears:
 
 <img src="images/shared-station/prompt-request.png" width="388" alt="tom asks for the seat: HAND OVER or DECLINE">
 
-**HAND OVER** gives it to them, **DECLINE** keeps it and puts them in line. Left unanswered, the request is granted when the time runs out, but never while you are transmitting.
+**HAND OVER** gives it to them, **DECLINE** keeps it and puts them in line. Left unanswered, the request is granted when the time runs out, but never while you are transmitting. If they ask again right after you declined, the bar comes back, but the countdown after which it would be granted by itself starts only a minute after your decline.
 
 When the seat frees and you are next in line:
 
@@ -80,7 +80,9 @@ Where the admin allows it, the menu also has **GO PRIVATE**: the others then get
 
 <img src="images/shared-station/seat-private.png" width="680" alt="maria has started a private session: the strip and the covered scope">
 
-The seat also frees itself after 10 minutes without touching the radio (the admin sets the time). A reload, or a phone that changes network, does not lose it: it is kept for 30 s and you have it back without asking.
+The seat also frees itself after 10 minutes in which you did nothing to the radio (the admin sets the time; a decoder left running does not count as touching it). A reload, or a phone that changes network, does not lose it: it is kept for 30 s and the same browser has it back without asking.
+
+Without the seat you can still open the FT8 panel: it decodes what the radio is hearing and leaves the radio alone.
 
 ## The schedule
 
@@ -92,7 +94,7 @@ While your slot runs:
 
 - you are given the seat at its start if you are connected, and the holder is warned five minutes before;
 - you may **TAKE** the seat whoever has it;
-- a free seat is kept for you for the first 15 minutes;
+- a free seat is kept for you for the first 15 minutes (nobody else can take it, and it is not offered to those waiting in line);
 - nobody's request takes it from you unanswered. Idleness still frees it.
 
 ## Callsigns and the log
@@ -130,19 +132,19 @@ Locked out later? `wfweb --shared --shared-reset-admin` prints a new code.
 
 <img src="images/shared-station/you-menu.png" width="420" alt="The YOU menu: SCHEDULE, CHANGE PASSWORD, STATION SETTINGS, LOG OUT">
 
-**NOW**: who has the seat, whether transmitting is allowed, and who is connected. **TAKE IT** and **CLEAR** act on a seat somebody else holds. **KICK** ends a connection; the account stays, so disable it in ACCOUNTS to keep someone out.
+**NOW**: who has the seat, whether transmitting is allowed, and who is connected. **TAKE IT** and **CLEAR** act on a seat somebody else holds. **KICK** ends a connection and frees the seat if that browser had it; the account stays, so disable it in ACCOUNTS to keep someone out.
 
 <img src="images/shared-station/settings-now.png" width="680" alt="The NOW tab">
 
-**INHIBIT TX** stops every transmission from the browsers and rigctld's key and releases a key that is down; logging a QSO still works. Everyone then sees it in the strip:
+**INHIBIT TX** stops every transmission (a browser's, rigctld's, the packet modem's own replies, the APRS beacon) and releases a key that is down; logging a QSO still works. Everyone then sees it in the strip:
 
 <img src="images/shared-station/tx-inhibit.png" width="680" alt="TX INHIBIT in the station strip">
 
-To close only some bands to transmitting, for everyone, admins included, press them under *Bands nobody transmits on* in the RULES tab. Tuning and listening there are not affected, and the strip names the band while the radio is on one:
+To close only some bands to transmitting, for everyone, admins included, press them under *Bands nobody transmits on* in the RULES tab. Tuning and listening there are not affected, and the strip names the band while the radio would transmit on one (in split, that is the band of the transmit VFO):
 
 <img src="images/shared-station/tx-inhibit-band.png" width="680" alt="TX INHIBIT 20m in the station strip">
 
-**ACCOUNTS**: add an account, set its callsign and level, set a new password (which ends that account's sessions), disable or delete. A changed level applies at once, to the pages that account has open too: lowered below `operate`, a key it holds is released; below `control`, it leaves the seat. **STATION / OWN** says what the station identifies as while the account has the seat: the station call, or the account's own callsign (which it then needs). **NOTES** is a line about the account that only admins see: a name, a membership number. At the bottom, **EXPORT** saves every account to a file, password hashes included, so keep it private; **IMPORT** adds the accounts of such a file to this station and never changes one that exists.
+**ACCOUNTS**: add an account, set its callsign and level, set a new password (which ends that account's sessions and its API tokens), disable or delete. A changed level applies at once, to the pages that account has open too: lowered below `operate`, a key it holds is released; below `control`, it leaves the seat. **STATION / OWN** says what the station identifies as while the account has the seat: the station call, or the account's own callsign (which it then needs). **NOTES** is a line about the account that only admins see: a name, a membership number. At the bottom, **EXPORT** saves every account to a file, password hashes included, so keep it private; **IMPORT** adds the accounts of such a file to this station and never changes one that exists.
 
 <img src="images/shared-station/settings-accounts.png" width="680" alt="The ACCOUNTS tab">
 
@@ -157,5 +159,12 @@ To close only some bands to transmitting, for everyone, admins included, press t
 ### Who did what
 
 The server keeps an audit log: every login, connection, seat change, change of the call on the air, and every key-down with the account, address, frequency, mode and duration; CW sent through the radio's keyer, packet, APRS and a tune are named too. Where it is, and the rest of the installation, is in [SHARED_STATION.md](https://github.com/adecarolis/wfweb/blob/master/SHARED_STATION.md).
+
+### What it does not cover
+
+- **rigctld**, if you switch it on for WSJT-X or a logger, takes no login and is not held to the seat: it tunes and keys whoever is sitting there. Leave it on localhost (the default). TX inhibit does hold for it.
+- **A private session** keeps the audio and the scope from the others, not the frequency, the meters or decoded packet text.
+- **API tokens** are for scripts that read the station and log. They never tune or key, and accounts are managed from a logged-in browser only. See [Working with Other Programs](Working-with-Other-Programs).
+- **Voice and the audio modes**: the page uses the call on the air and does not let a member type another, but what is said into a microphone is the operator's own.
 
 The station licensee remains responsible for what the station transmits. Give `operate` to licensed people you know.
