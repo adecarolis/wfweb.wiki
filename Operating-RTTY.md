@@ -46,11 +46,15 @@ The TX line in the text area is the progress display: each character is shown pe
 
 ## Macros
 
-Ten slots in two rows, laid out like the CW bar's. Slot 5 is **EDIT / SET**: in edit mode, a press on a slot opens its editor (SAVE, CLEAR, CANCEL). `[CALL]` (your callsign), `[QSO]` (the station you are working) and `[RST]` are filled in when sent, and each button shows its text filled in.
+Ten keys in two rows, F1 to F10, laid out and edited like the [CW bar](Operating-CW)'s. Each has a label and a message; `[CALL]` (your callsign), `[QSO]` (the station you are working) and `[RST]` are filled in when sent, and a key shows its label, or else its message filled in. To change one, press **EDIT** at the end of the CALL row and then the key (or right-click it, or hold it): it opens as one `label,message` line, with **DEFAULT** to put the stock macro back. Unlike the CW bar's, these keys are pressed, not typed: the function keys do nothing here.
 
 A macro pressed with the channel closed opens it, sends and ends the over. Pressed while the channel is open, it is appended and ends the over, unless it ends with `[HOLD]`, which leaves the transmitter on so you can keep typing. The default slot 9, `[QSO] DE [CALL] [HOLD]`, is the usual start of a reply; a held macro is drawn with a trailing ellipsis and a dashed border.
 
 The macros are kept in the browser, in both builds.
+
+## Contests
+
+With an RTTY contest selected in the LOG window, the bar's macro keys and compose row give way to the contest entry line, which sends through the same AFSK channel; a callsign in the decoded text can be pressed to fill its CALL box. See [Contesting](Contesting).
 
 ## Logging
 

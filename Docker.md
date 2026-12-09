@@ -2,7 +2,7 @@
 
 The image `k1fm/wfweb` on Docker Hub is multi-arch (`linux/amd64` and `linux/arm64`): x86 servers, Raspberry Pi, and everything between. It runs the Server build. [`DOCKER.md`](https://github.com/adecarolis/wfweb/blob/master/DOCKER.md) in the repository is the full reference; this page is the short version.
 
-**Always mount a volume at `/data`.** It holds the settings, the TLS certificate, the QSO logbook, the SSTV gallery and, with `--shared`, the accounts and the audit log. Without it, all of that disappears with the container (wfweb warns in its log and in the web UI's log panel).
+**Always mount a volume at `/data`.** It holds the settings, the TLS certificate, the QSO logbook, the contest logs, the SSTV gallery and, with `--shared`, the accounts and the audit log. Without it, all of that disappears with the container (wfweb warns in its log and in the web UI's log panel).
 
 ## LAN radio
 

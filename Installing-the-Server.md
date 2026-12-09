@@ -44,7 +44,13 @@ It bundles Qt, RADE, codec2 and everything else above glibc. The host needs glib
 
 ## macOS
 
-Unzip and run `wfweb` from a terminal. Apple Silicon only. The radio's USB serial port is found automatically for the usual Icom models; pass `--serial-port` otherwise.
+Unzip and run `./wfweb` from the unzipped folder in Terminal. Apple Silicon only. It needs no Homebrew: Qt, OpenSSL and the other libraries ship in its `lib/` folder. The build is not signed with an Apple Developer ID, so macOS blocks a downloaded copy ("cannot be opened", or `library load disallowed by system policy`); clear the download flag on the folder once before the first start:
+
+```bash
+xattr -dr com.apple.quarantine ~/Downloads/wfweb-macos-arm64
+```
+
+ The radio's USB serial port is found automatically for the usual Icom models; pass `--serial-port` otherwise.
 
 ## Windows
 
@@ -118,8 +124,8 @@ For the AppImage, point a unit's `ExecStart` at the file; `systemd/wfweb.service
 | | Linux | Docker |
 |---|---|---|
 | Settings | `~/.config/wfweb/wfweb.conf` | `/data/wfweb/wfweb.conf` |
-| Certificate, logbook (`logbook.adi`), SSTV gallery (`sstv/`), Shared Station accounts and audit log (`shared/`) | `~/.local/share/wfweb/wfweb/` | `/data/wfweb/wfweb/` |
+| Certificate, logbook (`logbook.adi`), contests and their logs (`contests/`), SSTV gallery (`sstv/`), Shared Station accounts and audit log (`shared/`) | `~/.local/share/wfweb/wfweb/` | `/data/wfweb/wfweb/` |
 | Log file | `/tmp/wfweb-*.log` (or `-l <file>`) | container stdout |
 | Rig files | `/usr/local/share/wfview/rigs` (or next to the binary) | in the image |
 
-Windows and macOS use the platform's equivalents under the user profile. `--settings <file>` moves the settings file, `--logbook <file>` the log, `--sstv-dir <dir>` the gallery, `--shared-dir <dir>` the accounts.
+Windows and macOS use the platform's equivalents under the user profile. `--settings <file>` moves the settings file, `--logbook <file>` the log, `--contest-dir <dir>` the contests, `--sstv-dir <dir>` the gallery, `--shared-dir <dir>` the accounts.

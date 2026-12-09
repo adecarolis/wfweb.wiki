@@ -16,7 +16,7 @@ In voice modes the bottom bar becomes four soft keys with a **full-width PTT row
 
 **Latching:** hold PTT, slide the finger up into the lock cap and release there. The radio stays keyed, the button reads "TX LOCKED · tap to stop" with a timer, and a tap stops it. A tap can never latch by itself. The latch ends after 3 minutes at most, when the page is hidden (a call comes in, you switch apps), and, on the Server build, if the browser that keyed the radio disconnects: the server remembers which browser keyed it and unkeys the rig itself.
 
-PTT means something only where a microphone is the modulation: CW gets a plain KEY soft key; RTTY and the FT8 / JS8 / packet panels get the four soft keys alone.
+PTT means something only where a microphone is the modulation: CW gets a plain KEY soft key; RTTY and the FT8 / JS8 / packet panels get the four soft keys alone. The [contest](Contesting) entry line opens from the CONTEST tag over the spectrum and sits at the bottom of the scope.
 
 ## Audio
 

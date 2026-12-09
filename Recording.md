@@ -6,7 +6,7 @@
 
 ## Audio
 
-An MP3 of the received audio. While you transmit, your own transmit audio (mic, CW sidetone, FT8/FT4, JS8, RTTY, SSTV, packet) takes its place, so a rig with MONITOR on is not recorded twice. Stops and saves after 6 hours.
+An MP3 of the received audio. While you transmit, your own transmit audio (mic, CW sidetone, FT8/FT4, JS8, RTTY, SSTV, packet, the contest keyer's voice) takes its place, so a rig with MONITOR on is not recorded twice. Stops and saves after 6 hours.
 
 ## Video
 

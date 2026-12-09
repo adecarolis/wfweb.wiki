@@ -1,8 +1,12 @@
 # Logbook
 
-Every QSO logged from FT8/FT4, JS8, CW, RTTY, SSTV or by hand goes into one ADIF logbook. The LOG button in the top bar opens it: the list, the Add QSO form (pre-filled with the rig's frequency and mode), and the **Log management** menu.
+Every QSO logged from FT8/FT4, JS8, CW, RTTY, SSTV or by hand goes into one ADIF logbook, the station log. The LOG button in the top bar opens it: the list, the Add QSO form (pre-filled with the rig's frequency and mode), and the **Log management** menu.
 
 <img src="images/logbook/window.png" width="700" alt="The QSO log window">
+
+## Contest logs
+
+A contest worked with the [contest keyer](Contesting) has a log of its own. The selector at the top of the LOG window switches between the station log and your contests, and **New contest…** there is how a contest starts. Contest contacts stay out of the station log until you press **COPY TO STATION LOG** in the contest's view; the contest's own view exports Cabrillo and ADIF.
 
 ## Where the log lives
 

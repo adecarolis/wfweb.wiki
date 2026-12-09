@@ -55,10 +55,11 @@ Accounts and access control for a station more than one person reaches; see [Sha
 | `--remote-log-decodes` | Also forward FT8/FT4 decodes to the remote logger | |
 | `--no-remote-log` | Disable remote logging even if the settings file enables it | |
 
-## SSTV
+## SSTV and contests
 
 | Flag | Description | Default |
 |---|---|---|
+| `--contest-dir <dir>` | Where the server keeps the [contests](Contesting) and their logs | `<data dir>/contests` |
 | `--sstv-dir <dir>` | Where the server keeps the [SSTV](Operating-SSTV) gallery, received and loaded pictures | `<data dir>/sstv` |
 
 ## Process

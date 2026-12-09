@@ -13,12 +13,14 @@ wfweb ships in two flavours. Both run in the browser; they differ in what drives
 | Phone or tablet as the only device | — (no Web Serial on mobile browsers) | ✓ |
 | Headless, multi-user, unattended | — | ✓ |
 | FT8/FT4, JS8, CW, RTTY, SSTV, AX.25 packet | ✓ | ✓ |
+| Contest keyer (CW, phone, RTTY) | ✓ | ✓ |
 | RADE voice | ✓ | ✓ |
 | Classic FreeDV (700D/700E/1600) | — | ✓ |
 | PSK Reporter / FreeDV Reporter spotting | — | ✓ |
 | Hamlib rigctld for other programs | — | ✓ |
 | Accounts, access levels, one operator's seat ([Shared Station](Shared-Station)) | — | ✓ |
 | Logbook | in the browser | on the server, shared by every browser |
+| Contest logs, keyer messages and voice clips | in the browser | on the server, shared by every browser |
 | SSTV gallery | in the browser | on the server, shared by every browser |
 
 ## Rules of thumb

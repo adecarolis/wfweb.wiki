@@ -32,6 +32,10 @@ Problems people have actually hit, with what fixed them. Add yours. For anything
 
 **The squelch slider makes no difference to what I hear.** The radio squelches its speaker but not the USB audio unless **ACC/USB AF SQL** is ON in its Connectors menu. It ships OFF ([#146](https://github.com/adecarolis/wfweb/issues/146)).
 
+**RX audio from a LAN rig drops out regularly after the server has run for hours.** Up to 0.9.6 the server threw away one audio packet in six once the radio's clock had drifted from its own, until a restart. Fixed after 0.9.6 ([#161](https://github.com/adecarolis/wfweb/issues/161)).
+
+**A Wi-Fi rig (IC-705) stops answering after a spell of bad signal: the page still shows the radio, nothing moves.** The radio had dropped its CI-V and audio streams and wfweb did not ask for them again. Versions after 0.9.6 do; on an older one, restart the server.
+
 **No modulation when I transmit from the browser mic (LAN-attached IC-7610).** The radio's **DATA OFF MOD** must be the input the connection uses, LAN in that case. wfweb picks it by name on the rigs it knows; check the radio's menu if the mic is silent ([#72](https://github.com/adecarolis/wfweb/issues/72)).
 
 **COMP goes off while I transmit FT8 (or JS8, RTTY, SSTV, FreeDV…).** On purpose. wfweb's digital modes transmit in plain USB/LSB, where the radio keeps the speech compressor in the path, so wfweb switches COMP off just before it keys and back on after. It never switches COMP on if it was off, and FUNC › COMP during the over takes over.
@@ -49,6 +53,12 @@ Problems people have actually hit, with what fixed them. Add yours. For anything
 **TUNE in the top bar is grey on one band and red on another.** The IC-7300 keeps the antenna tuner on or off per band (SET › Function › Tuner › [TUNER] Switch = Auto, the default), and the tag shows what the radio has for the band you are on: grey off, red on, blinking while it tunes. Tap it to switch the tuner; hold it half a second to tune, from off too, like the radio's TUNER key. FUNC › TUNER does the same ([#156](https://github.com/adecarolis/wfweb/issues/156)).
 
 ## Modes
+
+**My contest contacts are not in the log.** They are in the contest's own log: pick the contest in the selector at the top of the LOG window. They reach the station log only with **COPY TO STATION LOG** there. See [Contesting](Contesting).
+
+**The contest voice keyer says NO CLIP and sends nothing.** The message has a word the recorded voice does not have, and wfweb will not say part of a message in a second voice. Reword it, record the word (SETUP › CLIPS › ADD WORD), or untick "Speak from clips" to let the text-to-speech voice say everything.
+
+**The contest keyer does nothing in CW.** The radio keys itself: BK-IN must be on (semi or full). With BK-IN off you only hear the sidetone.
 
 **FT8 logs the wrong RST received.** Fixed in 0.9.3 (an `R` prefix was kept in the report) ([#140](https://github.com/adecarolis/wfweb/issues/140)).
 
@@ -87,6 +97,8 @@ Problems people have actually hit, with what fixed them. Add yours. For anything
 **Docker: the station asks for a setup code after every restart.** The accounts are in `/data`; mount a volume there ([Docker](Docker)).
 
 ## Installing
+
+**macOS: "cannot be opened", or `library load disallowed by system policy`.** The zip is not signed with an Apple Developer ID. Clear the download flag once: `xattr -dr com.apple.quarantine <the unzipped folder>` ([Installing the Server](Installing-the-Server)).
 
 **The `.deb` on Raspberry Pi OS Lite pulls in a desktop's worth of packages.** Qt's GUI libraries come in as recommends. Install with `--no-install-recommends`, or use the AppImage ([#133](https://github.com/adecarolis/wfweb/issues/133)).
 

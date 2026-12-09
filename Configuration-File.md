@@ -63,9 +63,11 @@ Leave `SerialPortBaud` out unless you need it: rigs with a slow CI-V port (19200
 | `AudioInput` / `AudioOutput` | `Radios\1` | Server-side audio devices; `default` prefers a USB CODEC | `hw:CARD=CODEC,DEV=0` |
 | `EnableLAN`, `IPAddress`, `Username`, `Password`, `ControlLANPort`, `SerialLANPort`, `AudioLANPort` | `[LAN]` | LAN rig (read only when `EnableLAN=true`) | see above |
 | `Callsign` / `Grid` | `[Station]` | Station callsign and locator (also set from the gear dialog) | `K1ABC` / `FN42` |
-| `Macro1` … `Macro10` | `[CW]` | CW keyer macros, shared by every browser; `[CALL]` and `[QSO]` are filled in when sent | `CQ CQ DE [CALL] [CALL] K` |
+| `Macro1` … `Macro10`, `Label1` … `Label10` | `[CW]` | CW keyer macros (F1-F10) and the labels on their keys, shared by every browser; `[CALL]` and `[QSO]` are filled in when sent | `CQ CQ DE [CALL] [CALL] K` / `CQ` |
 | `Logbook` | `[General]` | ADIF logbook path; relative paths resolve next to the settings file | `station.adi` |
 | `SstvDir` | `[General]` | [SSTV](Operating-SSTV) gallery directory; relative paths resolve next to the settings file | `sstv` |
+| `ContestDir` | `[General]` | [Contest](Contesting) sessions and their logs; relative paths resolve next to the settings file | `contests` |
+| `VoiceRun1` …, `CwRun1` …, `RttyRun1` …, `Esm`, `CutNumbers`, `Voice`, `Rate`, … | `[Contest]` | The contest keyer's messages and options. Set them in the page (SETUP in the entry line); the list is in [REST_API.md](https://github.com/adecarolis/wfweb/blob/master/REST_API.md#contest-keyer) | |
 | `Enabled` / `Target` / `Decodes` | `[RemoteLog]` | Remote logging; see [Logbook](Logbook) | `true` / `127.0.0.1:2237` / `false` |
 | `CertFile` / `KeyFile` | `[Web]` | Your own HTTPS certificate and key, as `--cert` / `--key` | `/etc/wfweb/fullchain.pem` / `/etc/wfweb/privkey.pem` |
 | `Enabled` | `[Shared]` | [Shared Station](Shared-Station) on, as `--shared` | `true` |

@@ -9,7 +9,8 @@ Everything on this page works in both builds and runs in the browser. Switch the
 Text typed in the CW bar's input, or sent from a macro, is keyed by the **radio's own keyer** (CI-V has a "send this text" command but no key-down, which is why the page cannot key a paddle element by element). wfweb paces the text to the radio so the keyer never runs dry and never overflows; a `^XX` prosign is sent as one character. Characters the keyer has no code for are dropped before they reach the radio.
 
 - **Speed**: the arrows or the field in the bar set the radio's keyer speed, within the range the radio allows.
-- **Macros**: ten of them, with `[CALL]` and `[QSO]` filled in from the CALL and QSO fields when sent. Edit with the bar's EDIT / SET. On the Server build the macros live in the settings file and every browser sees the same set; Standalone keeps them in the browser.
+- **Macros**: ten keys, F1 to F10, which also answer to those function keys while the CW bar has the keyboard (F5 included: it sends its macro instead of reloading the page). Each key has a label and a message, with `[CALL]` and `[QSO]` filled in from the CALL and QSO fields when sent; a key shows its label, or its message when it has none. A stock set (CQ, ANSWER, RST, 73, MYCALL, QRZ?, AGN?, QRL?, CQ DX, TU) is there until you change a key.
+- **Editing a key**: press **EDIT**, at the end of the CALL / QSO row, then the key; or right-click the key, or hold it on a touch screen. The key opens as one line, `label,message` (everything after the first comma is the message, so commas in it are fine; no comma means no label). **DEFAULT** puts the stock message back, **CLEAR** empties the key, and EDIT stays on until you press it again. On the Server build the macros live in the settings file and every browser sees the same set; Standalone keeps them in the browser.
 - **STOP** cuts the radio and the tone and drops what is pending. **Escape** does the same from the keyboard; **Backspace** in CHR mode (characters go out as you type) cuts the one being sent. Characters already handed to the radio's keyer cannot be taken back.
 - **LOG** opens the QSO entry pre-filled from the CALL and QSO fields; see [Logbook](Logbook).
 
@@ -32,9 +33,11 @@ The decoder starts by itself when the rig enters CW with audio running, and the 
 
 The filter band on the decoder's tone waterfall is where it listens; keep the signal in it. The decoder does not know prosigns.
 
+A callsign in the decoded text is a link: press it and it goes into the CALL field (your own call is not linked).
+
 ## Paddle
 
-A paddle is **text entry, not keying**: the iambic keyer in the browser (mode A or B, paddles swappable, or a straight key with adaptive speed) sounds through TONE at once, decodes your elements into characters, and hands each character to the radio's keyer, which sends it one character behind your fist. A slip goes out as its nearest character rather than a gap. The radio's own late sidetone is muted while you send. Paddle input is ignored outside CW / CW-R; the first contact opens the CW bar.
+A paddle is **text entry, not keying**: the iambic keyer in the browser (mode A or B, paddles swappable, or a straight key with adaptive speed) sounds through TONE at once, decodes your elements into characters, and hands them to the radio's keyer **a word at a time**: the word goes out once you have left a word space (or after ten characters without one), so the radio sends one word behind your fist, with its own even spacing between the letters. A slip goes out as its nearest character rather than a gap. The radio's own late sidetone is muted while you send. Paddle input is ignored outside CW / CW-R; the first contact opens the CW bar.
 
 <img src="images/cw/paddle-window.png" width="520" alt="The PADDLE window">
 
@@ -46,6 +49,10 @@ A paddle is **text entry, not keying**: the iambic keyer in the browser (mode A 
 ## MIDI controller
 
 Chrome, Edge and other Chromium browsers; Firefox asks for a site permission; no Safari. **FUNC › MIDI** shows while a controller is plugged in: presets for the CTR2-MIDI (normal and Extended BTN mode) or MIDI learn for any controller. The knob tunes (fine and coarse); knobs, sliders and buttons can drive AF and RF gain, squelch, TX power, CW speed, band, mode, span, P.AMP/ATT, NB, NR, notch, tuner, BK-IN, CW stop and PTT. Until the browser has been granted MIDI once, the window is reached from **PADDLE › MIDI…**. A controller unplugged mid-transmission unkeys the radio.
+
+## Contests
+
+With a contest selected in the LOG window, the CW bar turns into the contest entry line: the decoder, speed, BK-IN and TONE stay, and the macro keys and the CALL / QSO row give way to the contest's F1-F12 messages and its CALL / EXCH boxes. See [Contesting](Contesting).
 
 ## Timing note
 
