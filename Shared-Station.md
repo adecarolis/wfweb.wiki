@@ -113,6 +113,7 @@ The [logbook](Logbook) records both: each QSO carries the call it was made under
 - You see the club log (the QSOs under the station call) and every QSO you logged yourself.
 - QSOs you make under your own call are yours: only you and the admins see them.
 - You edit and delete the QSOs you logged, with or without the seat. Admins change any.
+- A [contest](Contesting) is set up by an admin (its callsign is the station's identity) and has its own log. With the seat and `operate` access you choose it in the LOG window, work it and log in it; visitors without a login see none of it.
 - **Download new QSOs** gives you the new QSOs made under your own call, ready for your own LoTW; an admin gets the club's.
 - Visitors without an account see no log.
 
@@ -144,7 +145,7 @@ To close only some bands to transmitting, for everyone, admins included, press t
 
 <img src="images/shared-station/tx-inhibit-band.png" width="680" alt="TX INHIBIT 20m in the station strip">
 
-**ACCOUNTS**: add an account, set its callsign and level, set a new password (which ends that account's sessions and its API tokens), disable or delete. A changed level applies at once, to the pages that account has open too: lowered below `operate`, a key it holds is released; below `control`, it leaves the seat. **STATION / OWN** says what the station identifies as while the account has the seat: the station call, or the account's own callsign (which it then needs). **NOTES** is a line about the account that only admins see: a name, a membership number. At the bottom, **EXPORT** saves every account to a file, password hashes included, so keep it private; **IMPORT** adds the accounts of such a file to this station and never changes one that exists.
+**ACCOUNTS**: add an account, set its callsign and level, set a new password (which ends that account's sessions and its API tokens), disable or delete. A changed level applies at once, to the pages that account has open too: lowered below `operate`, a key it holds is released; below `control`, it leaves the seat. **STATION / OWN** says what the station identifies as while the account has the seat: the station call, or the account's own callsign (which it then needs). **NOTES** is a line about the account that only admins see: a name, a membership number. Under each account a line says when it was last here (**connected now**, or *seen 2 h ago*: its browser, not a script with an API token) and when it last transmitted and where (*last TX 3 days ago, 14.074.000 USB*); only admins see it. A user name is 2 to 32 letters, digits, `.`, `_` or `-`; `anonymous` and `rigctld` are refused, being the audit log's names for a visitor and a local program. At the bottom, **EXPORT** saves every account to a file, password hashes included, so keep it private; **IMPORT** adds the accounts of such a file to this station and never changes one that exists.
 
 <img src="images/shared-station/settings-accounts.png" width="680" alt="The ACCOUNTS tab">
 
@@ -156,9 +157,13 @@ To close only some bands to transmitting, for everyone, admins included, press t
 
 <img src="images/shared-station/settings-rules.png" width="680" alt="The RULES tab">
 
+**AUDIT**: the audit log, newest first, in UTC. Narrow it to **TX**, **SEAT**, **LOGINS**, **ADMIN** or **LOG**, or to one account, visitors, local programs (rigctld) or the server itself; **OLDER** reads further back, as far as the log goes. A transmission is one line: who, frequency, mode and how long. The tab only reads: nothing in the page changes or shortens the log.
+
+<img src="images/shared-station/settings-audit.png" width="680" alt="The AUDIT tab">
+
 ### Who did what
 
-The server keeps an audit log: every login, connection, seat change, change of the call on the air, and every key-down with the account, address, frequency, mode and duration; CW sent through the radio's keyer, packet, APRS and a tune are named too. Where it is, and the rest of the installation, is in [SHARED_STATION.md](https://github.com/adecarolis/wfweb/blob/master/SHARED_STATION.md).
+The server keeps an audit log: every login, connection, seat change, change of the call on the air, and every key-down with the account, address, frequency, mode and duration; CW sent through the radio's keyer, packet, APRS and a tune are named too. Admins read it in the AUDIT tab, from a browser they logged in with; an API token does not get it. The file itself, and the rest of the installation, is in [SHARED_STATION.md](https://github.com/adecarolis/wfweb/blob/master/SHARED_STATION.md).
 
 ### What it does not cover
 
